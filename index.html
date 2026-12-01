@@ -6446,5 +6446,54 @@ const EMBEDDED_CLOUD = { owner: "", repo: "", branch: "main", path: "products.js
   }
 })();
 </script>
+
+<style id="khataTextContrastFix">
+/* Khata / Udhaar ledger: override the older light-theme text rules */
+#khataModal,
+#khataDetailModal,
+#khataList,
+#khataTxnList {
+  color: #f3f6fa !important;
+}
+#khataModal .khata-row,
+#khataDetailModal .history-item {
+  background: #202a36 !important;
+  color: #f3f6fa !important;
+  border: 1px solid #4a5868 !important;
+  border-left: 3px solid #91a4b8 !important;
+  border-radius: 10px !important;
+}
+#khataModal .khata-row > div,
+#khataModal .khata-row > div > div,
+#khataDetailModal .history-item > div,
+#khataDetailModal .history-item > div > div {
+  color: #f3f6fa !important;
+}
+#khataModal .khata-row > div:last-child,
+#khataDetailModal .history-item > div:last-of-type {
+  color: #f3f6fa !important;
+}
+#khataModal .khata-row div[style*="text-muted"],
+#khataDetailModal .history-meta,
+#khataDetailModal .history-meta b {
+  color: #c6d0db !important;
+}
+/* Preserve clear meaning with distinct, readable ledger status colors */
+#khataDetailModal .history-item div[style*="var(--warning)"] {
+  color: #ffd28a !important;
+}
+#khataDetailModal .history-item div[style*="var(--success)"] {
+  color: #9af0c0 !important;
+}
+#khataModal #khataTotalBar,
+#khataDetailModal #khataDetailBalance {
+  color: #f3f6fa !important;
+}
+#khataModal .modal-close,
+#khataDetailModal .modal-close {
+  color: #f3f6fa !important;
+}
+</style>
+
 </body>
 </html>
