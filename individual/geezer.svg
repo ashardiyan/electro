@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Geezer">
+<title>Geezer</title>
+<g fill="none" stroke="#DCE5ED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="7" width="30" height="48" rx="8"/><path d="M23 14h18M23 46h18"/><path stroke="#52C7DF" d="M32 20c-5 7-7 10-7 14a7 7 0 0 0 14 0c0-4-2-7-7-14z"/><path d="M25 55v4M39 55v4"/></g>
+</svg>

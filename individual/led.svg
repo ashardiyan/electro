@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="LED">
+<title>LED</title>
+<g fill="none" stroke="#DCE5ED" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 37c0-7-7-10-7-19a17 17 0 0 1 34 0c0 9-7 12-7 19zM24 37h16v8H24zM26 49h12M28 54h8"/><path stroke="#52C7DF" d="M32 10v11M25 17h14"/><path d="M8 18h5M51 18h5M14 7l4 4M46 11l4-4"/></g>
+</svg>
