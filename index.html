@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover" />
   <title>Al Rehman Electronics</title>
-  <meta name="theme-color" content="#f1f2f4" />
+  <meta name="theme-color" content="#101820" />
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -1100,12 +1100,12 @@
     }
 
     @supports not (height: 100dvh) {
-      @media (display-mode: fullscreen) {
+      @media (display-mode: standalone) {
         html, body, #dealerApp { min-height:100vh; }
       }
     }
 
-    @media (display-mode: fullscreen) {
+    @media (display-mode: standalone) {
       /* Android temporarily changes the available viewport when system bars /
          the notification shade are pulled down. Dynamic viewport units keep
          fixed app UI and the bottom navigation aligned to the visible screen. */
@@ -3300,12 +3300,12 @@
         short_name: "ARE",
         description: "Local-only dealer product listing (offline-first)",
         start_url: "./index.html",
-        // Prefer immersive fullscreen on Android (hides the status bar).
-        // Fall back to standalone on browsers that do not support fullscreen.
-        display_override: ["fullscreen", "standalone"],
-        display: "fullscreen",
-        background_color: "#f1f2f4",
-        theme_color: "#4b5563",
+        // Keep Android system bars visible to avoid immersive hide/reveal
+        // transitions when the user opens the notification shade.
+        display_override: ["standalone"],
+        display: "standalone",
+        background_color: "#101820",
+        theme_color: "#101820",
         icons: [{ src: imgIcon, sizes: "192x192", type: "image/png" }, { src: imgIcon, sizes: "512x512", type: "image/png" }]
       };
       const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
@@ -3317,7 +3317,7 @@
       })();
 
       const swScript = `
-        const CACHE_NAME = 'local-dealer-cache-v50';
+        const CACHE_NAME = 'local-dealer-cache-v52';
         const OFFLINE_URL = self.registration.scope.endsWith('/') ? self.registration.scope + 'index.html' : self.registration.scope + '/index.html';
         const FILES_TO_CACHE = [ OFFLINE_URL, './index.html' ];
         
