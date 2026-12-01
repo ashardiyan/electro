@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover" />
   <title>Al Rehman Electronics</title>
   <meta name="theme-color" content="#f1f2f4" />
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -15,8 +16,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/ashardiyan/test/efd9e9135d6395b4c43b3588307488dfd7107fba/icons/ARE.png?v=2">
   <link rel="apple-touch-icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/ashardiyan/test/efd9e9135d6395b4c43b3588307488dfd7107fba/icons/ARE.png?v=2">
 
-<style>
-    :root {
+<style id="appStyles">
+
+/* ===== CSS section 1: baseStyles ===== */
+:root {
       /* Premium light-grey and graphite palette */
       --bg1: #f1f2f4;
       --bg2: #ffffff;
@@ -176,7 +179,75 @@
     #exportSelectedBtn:disabled { background:#333; color:#777; border-color:transparent; cursor:not-allowed;}
     
     #deleteSelectedBtn:disabled, #shareSelectedBtn:disabled { background: #333; color:#777; cursor: not-allowed; border-color:transparent;}
-    #selectAllCheckbox { accent-color: var(--accent2); margin-left:4px; margin-right:0; transform: scale(1.1); }
+    #selectAllCheckbox { accent-color: var(--accent2); margin:0; transform:none; }
+    .multi-select-top-row {
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      gap:8px;
+      width:100%;
+      flex:1 1 100%;
+      margin-bottom:4px;
+    }
+    .selection-action-btn {
+      min-height:38px;
+      box-sizing:border-box;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:7px;
+      padding:8px 12px;
+      background:#293544;
+      color:#eef3f8;
+      border:1px solid #46566b;
+      border-radius:var(--rounded-btn);
+      font-size:.88em;
+      font-weight:700;
+      line-height:1.2;
+      white-space:nowrap;
+      cursor:pointer;
+      user-select:none;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .selection-action-btn:hover:not(:disabled) {
+      background:#344457;
+      border-color:#60758f;
+    }
+    .selection-action-btn input[type="checkbox"] {
+      width:16px;
+      height:16px;
+      margin:0;
+      accent-color:var(--accent2);
+      cursor:pointer;
+      flex:0 0 auto;
+    }
+    .selection-action-btn:has(input[type="checkbox"]:checked) {
+      border-color:var(--accent2);
+      box-shadow:inset 0 0 0 1px rgba(6,182,212,.22);
+    }
+    .selection-action-btn:disabled,
+    .selection-action-btn:disabled:hover {
+      opacity:.48;
+      cursor:not-allowed;
+      background:#293544;
+      border-color:#46566b;
+    }
+    .multi-select-actions {
+      display:flex;
+      align-items:center;
+      gap:6px;
+      flex:1 1 100%;
+      width:100%;
+      margin-top:0;
+      order:1;
+    }
+    .multi-select-top-row {
+      order:2;
+    }
+    #selectedCountText {
+      order:3;
+      flex:1 1 100%;
+    }
 
     .product-list { margin:0; padding:0; list-style:none; }
 
@@ -1001,7 +1072,9 @@
       .prod-actions { gap:4px; flex:0 0 auto; }
       .prod-actions button { width:35px; height:35px; display:inline-flex; align-items:center; justify-content:center; background:#172437; border:1px solid #30425a; border-radius:9px; font-size:1.05em; padding:0; }
       #multiSelectControls { gap:8px; padding:10px; margin:8px 0 13px; border:1px solid #2b3c53; border-radius:12px; background:#182334; }
-      #multiSelectControls > div { width:100%; display:grid !important; grid-template-columns:1fr 1fr 1fr; gap:6px !important; }
+      #multiSelectControls > .multi-select-actions { width:100%; display:grid !important; grid-template-columns:1fr 1fr 1fr; gap:6px !important; }
+      #multiSelectControls .multi-select-top-row { display:flex !important; grid-template-columns:none; justify-content:flex-start; gap:7px; }
+      #multiSelectControls .selection-action-btn { min-height:36px; padding:8px 10px; font-size:.8em; }
       #multiSelectControls button { min-width:0; padding:10px 5px; font-size:.78em; white-space:nowrap; }
       #selectedCountText { margin-left:0 !important; }
       .mobile-bottom-nav { position:fixed; z-index:999; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(5,1fr); padding:7px 5px calc(7px + env(safe-area-inset-bottom)); background:rgba(15,23,36,.97); border-top:1px solid #2b3c53; box-shadow:0 -7px 24px #0005; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
@@ -1250,9 +1323,9 @@
     #multiSelectControls #selectAllCheckbox {
       accent-color: #d7dde4 !important;
     }
-</style>
 
-<style id="sharePdfContrastFix">
+
+/* ===== CSS section 2: sharePdfContrastFix ===== */
 /* Share Product PDF modal: enforce readable contrast across every control */
 #shareModal {
   background: linear-gradient(145deg, #46515e 0%, #303a46 100%) !important;
@@ -1304,8 +1377,9 @@
 #shareModal #generatePdfBtn {
   color: #ffffff !important;
 }
-</style>
-<style id="salesHistoryContrastFix">
+
+
+/* ===== CSS section 3: salesHistoryContrastFix ===== */
 /* Sales History modal: readable text on the charcoal theme */
 #historyModal {
   background: linear-gradient(145deg,#46515e 0%,#303a46 100%) !important;
@@ -1371,8 +1445,9 @@
   #historyModal { width: calc(100vw - 24px) !important; max-height: 86dvh !important; }
   #historyModal #historyList { max-height: 68dvh !important; }
 }
-</style>
-<style id="modalKeyboardAndDetailContrastFix">
+
+
+/* ===== CSS section 4: modalKeyboardAndDetailContrastFix ===== */
 /* Product add/edit modal: keep fields reachable while the mobile keyboard is open */
 @media (max-width: 760px) {
   #productModalBackdrop {
@@ -1422,7 +1497,1043 @@
 #detailModalBody [class*="note"] {
   color:#f4f7fb !important;
 }
+
+
+/* ===== CSS section 5: unifiedModalAndKeyboardFix ===== */
+/* Unified mobile modal system: all popups open centered, not as bottom sheets */
+@media (max-width: 760px) {
+  .modal-backdrop:not(.hide) {
+    position: fixed !important; inset: 0 !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) !important;
+    overflow-x: hidden !important; overflow-y: auto !important;
+    box-sizing: border-box !important; -webkit-overflow-scrolling: touch !important;
+  }
+  .modal-backdrop:not(.hide) > .modal {
+    position: relative !important; flex: 0 1 auto !important;
+    width: 100% !important; min-width: 0 !important; max-width: 560px !important;
+    height: auto !important;
+    max-height: calc(var(--app-visible-height, 100dvh) - 24px) !important;
+    margin: auto !important; overflow-x: hidden !important; overflow-y: auto !important;
+    overscroll-behavior: contain !important; -webkit-overflow-scrolling: touch !important;
+    box-sizing: border-box !important; border-radius: 16px !important;
+    padding: 48px 16px 18px !important;
+    scroll-padding-top: 18px !important; scroll-padding-bottom: 190px !important;
+  }
+  .modal-backdrop:not(.hide) > .modal .modal-close {
+    position: absolute !important; top: 12px !important; right: 14px !important;
+  }
+  .modal-backdrop:not(.hide) > .modal h3 { margin-top: 0 !important; }
+  #productModalBackdrop:not(.hide) { align-items: center !important; }
+  #productModal {
+    width: 100% !important; max-width: 560px !important; height: auto !important;
+    max-height: calc(var(--app-visible-height, 100dvh) - 24px) !important;
+    overflow-y: auto !important; padding: 48px 16px 24px !important;
+    border-radius: 16px !important; margin: auto !important;
+  }
+  #productModal input, #productModal textarea, #productModal select,
+  #productModal .input-with-scan {
+    scroll-margin-top: 18px !important; scroll-margin-bottom: 190px !important;
+  }
+  #detailModal { max-height: calc(var(--app-visible-height, 100dvh) - 24px) !important; }
+}
+@media (min-width: 761px) {
+  .modal-backdrop:not(.hide) { align-items: center !important; justify-content: center !important; }
+}
+
+
+/* ===== CSS section 6: globalDarkPopupThemeFix ===== */
+/* One consistent charcoal surface and readable light text across all dialogs/popups.
+   This overrides the older light-theme rules that were turning some modals pale. */
+:root {
+  --popup-bg: #303b49;
+  --popup-panel: #202a36;
+  --popup-panel-raised: #3b4857;
+  --popup-border: #586575;
+  --popup-text: #f3f6fa;
+  --popup-muted: #c5d0dc;
+}
+.modal-backdrop:not(.hide) > .modal,
+.modal-backdrop:not(.hide) > [role="dialog"],
+.modal,
+#login-modal,
+#cloud-gate-modal {
+  background: #303b49 !important;
+  background-color: #303b49 !important;
+  color: #f3f6fa !important;
+  border: 1px solid #586575 !important;
+  color-scheme: dark;
+}
+.modal h1, .modal h2, .modal h3, .modal h4, .modal h5, .modal h6,
+.modal p, .modal label, .modal span, .modal strong, .modal b,
+.modal small, .modal div, .modal li, .modal td, .modal th,
+#login-modal *, #cloud-gate-modal * {
+  color: #f3f6fa;
+}
+.modal .modal-close {
+  color: #f3f6fa !important;
+  background: transparent !important;
+}
+.modal input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.modal select, .modal textarea,
+#login-modal input, #cloud-gate-modal input,
+#login-modal select, #cloud-gate-modal select,
+#login-modal textarea, #cloud-gate-modal textarea {
+  background: #202a36 !important;
+  background-color: #202a36 !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  border: 1px solid #657386 !important;
+  color-scheme: dark;
+}
+.modal input::placeholder, .modal textarea::placeholder,
+#login-modal input::placeholder, #cloud-gate-modal input::placeholder,
+#login-modal textarea::placeholder, #cloud-gate-modal textarea::placeholder {
+  color: #b9c5d2 !important;
+  -webkit-text-fill-color: #b9c5d2 !important;
+  opacity: 1 !important;
+}
+.modal select option,
+#login-modal select option, #cloud-gate-modal select option {
+  background: #202a36 !important;
+  color: #f3f6fa !important;
+}
+.modal .history-item, .modal .khata-row,
+.modal .share-option-row, .modal .log-row,
+.modal .product-option, .modal .detail-section,
+.modal .summary-tile {
+  background: #202a36 !important;
+  color: #f3f6fa !important;
+  border-color: #4a5868 !important;
+}
+.modal .history-meta, .modal .prod-details,
+.modal .summary-label, .modal .muted,
+.modal [class*="muted"], .modal [class*="hint"],
+.modal [class*="description"] {
+  color: #c5d0dc !important;
+}
+/* Preserve status and action meaning where the app uses semantic colors. */
+.modal .error, .modal [class*="error"] { color: #ffb1b8 !important; }
+.modal .history-profit, .modal .success, .modal [class*="success"] { color: #9af0c0 !important; }
+.modal .warning, .modal [class*="warning"] { color: #ffd28a !important; }
+.modal .log-badge.edit { color: #b8d0ff !important; }
+.modal .log-badge.sale { color: #9af0c0 !important; }
+.modal .log-badge.delete { color: #ffb1b8 !important; }
+.modal .log-badge.create { color: #dbe4ee !important; }
+/* Keep buttons readable and avoid inherited pale text/background combinations. */
+.modal button:not(.modal-close) {
+  color: #f3f6fa;
+}
+.modal button.cancel {
+  color: #ffb1b8 !important;
+}
+#productModal, #detailModal, #shareModal, #deleteModal,
+#quickSellModal, #historyModal, #khataModal, #khataDetailModal,
+#statsModal, #logsModal, #settingsModal, #categoryModal {
+  background: #303b49 !important;
+  color: #f3f6fa !important;
+  border-color: #586575 !important;
+}
+
+
+/* ===== CSS section 7: loginAndProductDetailTextContrastFix ===== */
+/* Dealer Login: inline accent/muted colors were too dark on the charcoal dialog */
+#login-modal .login-dialog,
+#login-modal .login-dialog * {
+  color: #f3f6fa !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+#login-modal .login-dialog h3,
+#login-modal .login-dialog label,
+#login-modal .login-dialog .keep-logged-toggle,
+#login-modal .login-dialog .keep-logged-toggle span {
+  color: #f8fafc !important;
+}
+#login-modal #loginFootNote,
+#login-modal #timeoutNotice,
+#login-modal #skipSecurityBtn,
+#login-modal #forgotBtn {
+  color: #cbd5df !important;
+}
+#login-modal #login-error {
+  color: #ffb1b8 !important;
+}
+#login-modal #loginPIN {
+  background: #202a36 !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  border-color: #748394 !important;
+}
+#login-modal #loginPIN::placeholder {
+  color: #bdc8d4 !important;
+  -webkit-text-fill-color: #bdc8d4 !important;
+  opacity: 1 !important;
+}
+#login-modal #loginBtn,
+#login-modal #biometricUnlockBtn {
+  color: #ffffff !important;
+}
+#login-modal #showLoginPINBtn,
+#login-modal #showLoginPINBtnIcon {
+  color: #f3f6fa !important;
+}
+
+/* Shared database sign-in popup follows the same readable text treatment */
+#cloud-gate-modal .login-dialog,
+#cloud-gate-modal .login-dialog * {
+  color: #f3f6fa !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+#cloud-gate-modal #cloudGateSub,
+#cloud-gate-modal #cloudGateLoading,
+#cloud-gate-modal small,
+#cloud-gate-modal #cloudGateForm > div[style*="font-size"] {
+  color: #cbd5df !important;
+}
+#cloud-gate-modal .error { color: #ffb1b8 !important; }
+
+/* Product Details: names, barcode, category, stock, prices and notes */
+#detailModal h3 {
+  color: #f8fafc !important;
+  opacity: 1 !important;
+}
+#detailModalBody,
+#detailModalBody *:not(svg):not(path) {
+  color: #f3f6fa !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+#detailModalBody ul li,
+#detailModalBody ul li b {
+  color: #f8fafc !important;
+}
+#detailModalBody ul li span {
+  color: #e5edf5 !important;
+  -webkit-text-fill-color: #e5edf5 !important;
+}
+#detailModalBody ul li span b {
+  color: #ffffff !important;
+}
+#detailModalBody ul li span[style*="text-muted"] {
+  color: #cbd5df !important;
+  -webkit-text-fill-color: #cbd5df !important;
+}
+#detailModalBody > div:not(.detail-gallery) {
+  color: #e5edf5 !important;
+  -webkit-text-fill-color: #e5edf5 !important;
+}
+#detailModalBody #detailCostToggle {
+  color: #f3f6fa !important;
+  background: #202a36 !important;
+  border-color: #657386 !important;
+}
+#detailModalBody input,
+#detailModalBody textarea,
+#detailModalBody select {
+  background: #202a36 !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+
+
+/* ===== CSS section 8: screenSpecificPopupContrastFix ===== */
+/* Fix the specific dialogs shown in the latest mobile screenshots.
+   Older light-grey theme declarations and inline muted text colors were winning
+   over the general popup theme. These scoped rules override both. */
+
+/* Shared titles and dialog copy */
+#quickSellModal h3, #settingsModal h3, #logsModal h3, #categoryModal h3 {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+#quickSellModal *, #settingsModal *, #logsModal *, #categoryModal * {
+  text-shadow: none !important;
+}
+
+/* Quick Sell dialog */
+#quickSellModal,
+#quickSellModal label,
+#quickSellModal #quickSellName,
+#quickSellModal .modal-btnbar,
+#quickSellModal .modal-btnbar * {
+  color: #f3f6fa !important;
+  -webkit-text-fill-color: #f3f6fa !important;
+  opacity: 1 !important;
+}
+#quickSellModal label {
+  display: block !important;
+  font-weight: 600 !important;
+  color: #d9e2ec !important;
+}
+#quickSellModal #quickSellName {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+#quickSellModal input {
+  background: #202a36 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid #68788a !important;
+}
+#quickSellModal input::placeholder {
+  color: #bdc8d4 !important;
+  -webkit-text-fill-color: #bdc8d4 !important;
+  opacity: 1 !important;
+}
+#quickSellModal .modal-close { color: #f8fafc !important; }
+
+/* Settings dialog: make the descriptions/help copy readable, not just headings */
+#settingsModal,
+#settingsModal h3,
+#settingsModal label,
+#settingsModal p,
+#settingsModal span,
+#settingsModal small,
+#settingsModal strong,
+#settingsModal b,
+#settingsModal div,
+#settingsModal li {
+  color: #f1f5f9 !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  opacity: 1 !important;
+}
+#settingsModal .modal-close { color: #f8fafc !important; }
+#settingsModal [style*="text-muted"],
+#settingsModal [style*="var(--text-muted)"],
+#settingsModal .muted,
+#settingsModal .hint,
+#settingsModal .description,
+#settingsModal #noSecurityNote {
+  color: #c5d0dc !important;
+  -webkit-text-fill-color: #c5d0dc !important;
+  opacity: 1 !important;
+}
+#settingsModal input:not([type="checkbox"]):not([type="radio"]),
+#settingsModal select,
+#settingsModal textarea {
+  background: #202a36 !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  border-color: #68788a !important;
+}
+#settingsModal input::placeholder,
+#settingsModal textarea::placeholder {
+  color: #bdc8d4 !important;
+  -webkit-text-fill-color: #bdc8d4 !important;
+  opacity: 1 !important;
+}
+#settingsModal hr { background: #596777 !important; }
+
+/* Activity Logs dialog: title, help line, dates, action text and rows */
+#logsModal,
+#logsModal h3,
+#logsModal p,
+#logsModal label,
+#logsModal span,
+#logsModal small,
+#logsModal strong,
+#logsModal b,
+#logsModal div,
+#logsModal li {
+  color: #f1f5f9 !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  opacity: 1 !important;
+}
+#logsModal .modal-close { color: #f8fafc !important; }
+#logsModal [style*="text-muted"],
+#logsModal .log-meta,
+#logsModal .log-date,
+#logsModal .log-time,
+#logsModal .log-device,
+#logsModal .history-meta {
+  color: #c5d0dc !important;
+  -webkit-text-fill-color: #c5d0dc !important;
+  opacity: 1 !important;
+}
+#logsModal #logsSearch,
+#logsModal #logsFilter {
+  background: #202a36 !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  border-color: #68788a !important;
+}
+#logsModal #logsSearch::placeholder {
+  color: #bdc8d4 !important;
+  -webkit-text-fill-color: #bdc8d4 !important;
+}
+#logsModal .log-row {
+  background: #202a36 !important;
+  border-color: #4a5868 !important;
+  color: #f1f5f9 !important;
+}
+#logsModal .log-badge {
+  -webkit-text-fill-color: currentColor !important;
+  opacity: 1 !important;
+}
+#logsModal .log-badge.edit { background: #26364d !important; color: #b8d0ff !important; }
+#logsModal .log-badge.sale { background: #1c3a2a !important; color: #9af0c0 !important; }
+#logsModal .log-badge.create { background: #303b49 !important; color: #dbe4ee !important; }
+#logsModal .log-badge.delete { background: #3a2326 !important; color: #ffb1b8 !important; }
+#logsModal .log-old { color: #c5d0dc !important; }
+#logsModal .log-new { color: #9af0c0 !important; }
+
+/* Category picker: undo the leftover light-grey tile override */
+#categoryModal,
+#categoryModal h3,
+#categoryModal .category-grid {
+  color: #f3f6fa !important;
+}
+#categoryModal .category-item-btn,
+#categoryModal .category-item-btn:visited {
+  background: #202a36 !important;
+  background-color: #202a36 !important;
+  color: #f3f6fa !important;
+  -webkit-text-fill-color: #f3f6fa !important;
+  border: 1px solid #526174 !important;
+  box-shadow: none !important;
+}
+#categoryModal .category-item-btn *,
+#categoryModal .category-item-btn span {
+  color: #f3f6fa !important;
+  -webkit-text-fill-color: #f3f6fa !important;
+}
+#categoryModal .category-item-btn:hover {
+  background: #354354 !important;
+  border-color: #8496aa !important;
+}
+#categoryModal .category-item-btn.active {
+  background: #48596c !important;
+  color: #ffffff !important;
+  border-color: #a8b8ca !important;
+}
+#categoryModal .category-item-btn.active * {
+  color: #ffffff !important;
+}
+
+/* Apply the muted label color only after the general light-text rules above. */
+#quickSellModal .error,
+#settingsModal .error,
+#logsModal .error,
+#categoryModal .error {
+  color: #ffb1b8 !important;
+  -webkit-text-fill-color: #ffb1b8 !important;
+}
+
+
+/* ===== CSS section 9: productEditorContrastAndKeyboardFix ===== */
+/* Product editor: clear text contrast */
+#productModal {
+  background: #303b49 !important;
+  color: #f3f6fa !important;
+  border: 1px solid #586575 !important;
+}
+#productModal #modalTitle {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+}
+#productModal label,
+#productModal .modal-file-label,
+#productModal .modal-file-label span,
+#productModal .input-with-scan,
+#productModal #imageCompressMsg {
+  color: #d7e0ea !important;
+  -webkit-text-fill-color: #d7e0ea !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+#productModal label {
+  display: block !important;
+  font-weight: 650 !important;
+  margin-top: 7px !important;
+  margin-bottom: 5px !important;
+}
+#productModal #modalError {
+  color: #ffb1b8 !important;
+  -webkit-text-fill-color: #ffb1b8 !important;
+}
+#productModal input:not([type="file"]):not([type="checkbox"]),
+#productModal textarea,
+#productModal select {
+  background: #202a36 !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  border: 1px solid #68788a !important;
+  opacity: 1 !important;
+}
+#productModal input::placeholder,
+#productModal textarea::placeholder {
+  color: #b9c5d2 !important;
+  -webkit-text-fill-color: #b9c5d2 !important;
+  opacity: 1 !important;
+}
+#productModal .scan-btn-modal,
+#productModal .modal-close {
+  color: #f8fafc !important;
+}
+#productModal .modal-file-upload-btn,
+#productModal .modal-file-upload-btn *,
+#productModal #uploadBtnText,
+#productModal #cameraBtnText {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#productModal .modal-file-upload-btn {
+  background: #465464 !important;
+  border: 1px solid #697b8e !important;
+}
+#productModal .modal-file-upload-btn:active {
+  background: #536579 !important;
+}
+#productModal .modal-btnbar button {
+  min-height: 42px !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#productModal .modal-btnbar .cancel {
+  background: #465464 !important;
+  border: 1px solid #718196 !important;
+}
+#productModal #saveProductBtn {
+  background: linear-gradient(135deg, #596b7d, #344354) !important;
+  border: 1px solid #718196 !important;
+}
+#productModal #prodPhotoList,
+#productModal #prodPhotoList * {
+  color: #f3f6fa !important;
+}
+#productModal #prodPhotoList img {
+  border: 1px solid #697b8e !important;
+}
+#productModal #imageCompressMsg {
+  color: #c5d0dc !important;
+}
+
+/* Remove conflicting legacy full-screen / oversized top-padding rules.
+   The editor stays centered when closed-keyboard and becomes scrollable when open. */
+@media (max-width: 760px) {
+  #productModalBackdrop:not(.hide) {
+    position: fixed !important;
+    inset: 0 !important;
+    width: auto !important;
+    height: var(--product-visual-height, 100dvh) !important;
+    min-height: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)) !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  #productModalBackdrop:not(.hide) #productModal {
+    position: relative !important;
+    display: flex !important;
+    flex: 0 1 auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 560px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(var(--product-visual-height, 100dvh) - 16px) !important;
+    margin: auto !important;
+    padding: 48px 14px 16px !important;
+    border-radius: 16px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    box-sizing: border-box !important;
+    scroll-padding-top: 16px !important;
+    scroll-padding-bottom: 28px !important;
+  }
+  #productModal > * {
+    flex-shrink: 0 !important;
+  }
+  #productModal #modalTitle {
+    margin: 0 24px 12px !important;
+    padding: 0 !important;
+    font-size: 1.12rem !important;
+    line-height: 1.25 !important;
+  }
+  #productModal .modal-close {
+    top: 10px !important;
+    right: 12px !important;
+    z-index: 20 !important;
+  }
+  #productModal input:not([type="file"]):not([type="checkbox"]),
+  #productModal textarea,
+  #productModal select {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    margin-top: 0 !important;
+    margin-bottom: 8px !important;
+    box-sizing: border-box !important;
+    scroll-margin-top: 16px !important;
+    scroll-margin-bottom: 30px !important;
+  }
+  #productModal .input-with-scan {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #productModal .input-with-scan input {
+    min-width: 0 !important;
+  }
+  #productModal textarea {
+    min-height: 66px !important;
+    resize: vertical !important;
+  }
+  #productModal .modal-file-label {
+    display: block !important;
+    margin: 10px 0 7px !important;
+    overflow-wrap: anywhere !important;
+  }
+  #productModal .modal-file-upload-wrap {
+    display: flex !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+  #productModal .modal-file-upload-btn {
+    min-width: 0 !important;
+    min-height: 42px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+  }
+  #productModal #prodPhotoList {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    max-width: 100% !important;
+    margin-top: 9px !important;
+  }
+  #productModal .modal-btnbar {
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 9px !important;
+    width: 100% !important;
+    margin-top: 14px !important;
+    padding-bottom: max(2px, env(safe-area-inset-bottom)) !important;
+  }
+  #productModal .modal-btnbar button {
+    min-width: 86px !important;
+  }
+  #productModal #imageCompressMsg {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+  /* When the keyboard reduces the viewport, use the full reduced height.
+     The form itself scrolls, rather than hiding the Notes/Photos/Save controls. */
+  #productModalBackdrop.keyboard-open {
+    align-items: flex-start !important;
+    padding-top: 6px !important;
+  }
+  #productModalBackdrop.keyboard-open #productModal {
+    max-height: calc(var(--product-visual-height, 100dvh) - 12px) !important;
+    margin: 0 auto !important;
+  }
+}
+
+
+/* ===== CSS section 10: productEditorSafeScrollLayout ===== */
+@media (max-width: 760px) {
+  #productModalBackdrop:not(.hide) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  #productModalBackdrop:not(.hide) #productModal {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 20px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    flex: 0 1 auto !important;
+  }
+  #productModalBackdrop:not(.hide) #productModal input,
+  #productModalBackdrop:not(.hide) #productModal textarea,
+  #productModalBackdrop:not(.hide) #productModal select {
+    scroll-margin: 14px 0 !important;
+  }
+}
+
+
+/* ===== CSS section 11: khataTextContrastFix ===== */
+/* Force readable text throughout both Khata/Udhaar modals.
+   The app has a global .modal text rule, so scope this override by modal ID. */
+#khataModal *,
+#khataDetailModal * {
+  color: #f3f6fa !important;
+}
+#khataModal,
+#khataDetailModal,
+#khataModal .khata-row,
+#khataDetailModal .history-item {
+  color: #f3f6fa !important;
+}
+#khataModal .khata-row,
+#khataDetailModal .history-item {
+  background: #202a36 !important;
+  border: 1px solid #4a5868 !important;
+  border-radius: 10px !important;
+}
+#khataModal .khata-row { border-left: 3px solid #91a4b8 !important; }
+#khataModal input,
+#khataDetailModal input,
+#khataModal textarea,
+#khataDetailModal textarea {
+  color: #f3f6fa !important;
+  caret-color: #f3f6fa !important;
+}
+#khataModal input::placeholder,
+#khataDetailModal input::placeholder,
+#khataModal textarea::placeholder,
+#khataDetailModal textarea::placeholder {
+  color: #aebbc9 !important;
+  opacity: 1 !important;
+}
+/* Keep balance and transaction types visually distinct. */
+#khataModal #khataTotalAmt,
+#khataDetailModal #khataDetailBalance {
+  color: #ffd28a !important;
+}
+#khataDetailModal .history-item > div:first-child > div:first-child {
+  color: #ffd28a !important;
+}
+#khataModal #khataAddBtn,
+#khataDetailModal #khataCreditBtn {
+  color: #ffd28a !important;
+}
+#khataDetailModal #khataPaymentBtn {
+  color: #9af0c0 !important;
+}
+#khataDetailModal #khataWhatsAppBtn {
+  color: #9af0c0 !important;
+}
+#khataDetailModal #khataDeleteCustomerBtn,
+#khataModal #closeKhataBtn,
+#khataDetailModal #closeKhataDetailBtn,
+#khataModal .history-delete-btn,
+#khataDetailModal .history-delete-btn {
+  color: #ffb1b8 !important;
+}
+#khataModal .error,
+#khataDetailModal .error {
+  color: #ffb1b8 !important;
+}
+
+/* Direct styling for the Udhaar transaction ledger rows */
+#khataDetailModal #khataTxnList .khata-transaction-row,
+#khataDetailModal #khataTxnList .khata-transaction-row * {
+  color: #f3f6fa !important;
+}
+#khataDetailModal #khataTxnList .khata-transaction-type { font-weight: 700 !important; }
+#khataDetailModal #khataTxnList .khata-transaction-type:first-child { color: #ffd28a !important; }
+#khataDetailModal #khataTxnList .khata-transaction-meta,
+#khataDetailModal #khataTxnList .khata-transaction-note { color: #cbd5df !important; }
+#khataDetailModal #khataTxnList .khata-transaction-amount { color: #f8fafc !important; }
+#khataDetailModal #khataTxnList .history-delete-btn { color: #ffb1b8 !important; }
+
+
+/* ===== CSS section 12: mainProductActionTransparentFix ===== */
+/* Main product page: remove button fills from Edit and Share actions */
+.prod-card .prod-actions button,
+.product-card .prod-actions button,
+.prod-actions button[data-action="edit"],
+.prod-actions button[data-action="share"],
+.prod-actions .edit-btn,
+.prod-actions .share-btn {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+/* Keep hover feedback subtle without restoring a solid button background. */
+.prod-card .prod-actions button:hover,
+.product-card .prod-actions button:hover,
+.prod-actions button[data-action="edit"]:hover,
+.prod-actions button[data-action="share"]:hover,
+.prod-actions .edit-btn:hover,
+.prod-actions .share-btn:hover {
+  background: rgba(255,255,255,.07) !important;
+  box-shadow: none !important;
+}
+/* Sales-history cross: transparent background and no red box. */
+#historyModal .history-delete-btn,
+#historyModal .history-delete-btn:hover,
+#historyModal .history-delete-btn:active {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffb1b8 !important;
+}
+
+
+/* ===== CSS section 13: khataMainModalLayoutFix ===== */
+/* Customer Khata main screen: consistent charcoal theme and visible form hints */
+#khataModal {
+  background: #303b49 !important;
+  color: #f3f6fa !important;
+  border: 1px solid #586575 !important;
+}
+#khataModal h3,
+#khataModal #khataTotalBar,
+#khataModal #khataTotalBar span {
+  color: #f3f6fa !important;
+}
+#khataModal #khataTotalBar {
+  background: #3b4857 !important;
+  border: 1px solid #536273 !important;
+}
+#khataModal #khataTotalAmt {
+  color: #ffd28a !important;
+}
+#khataModal #khataNewName,
+#khataModal #khataNewPhone,
+#khataModal #khataNewAmount {
+  min-width: 0 !important;
+  min-height: 44px !important;
+  padding: 10px 12px !important;
+  box-sizing: border-box !important;
+  background: #202a36 !important;
+  color: #f8fafc !important;
+  border: 1px solid #647386 !important;
+  border-radius: 9px !important;
+  font-size: 14px !important;
+  opacity: 1 !important;
+}
+#khataModal #khataNewName::placeholder,
+#khataModal #khataNewPhone::placeholder,
+#khataModal #khataNewAmount::placeholder {
+  color: #c4ced9 !important;
+  -webkit-text-fill-color: #c4ced9 !important;
+  opacity: 1 !important;
+}
+#khataModal #khataNewName:focus,
+#khataModal #khataNewPhone:focus,
+#khataModal #khataNewAmount:focus {
+  border-color: #a8b8ca !important;
+  outline: 2px solid rgba(168,184,202,.2) !important;
+}
+#khataModal #khataAddBtn {
+  min-height: 44px !important;
+  color: #ffe3a3 !important;
+  background: #263241 !important;
+  border: 1px solid #657487 !important;
+}
+#khataModal .modal-close {
+  color: #ffb1b8 !important;
+}
+#khataModal #khataError {
+  color: #ffb1b8 !important;
+}
+@media (max-width: 420px) {
+  #khataModal > div[style*="display:flex"] {
+    column-gap: 8px !important;
+  }
+  #khataModal #khataNewName { flex: 1.2 1 120px !important; }
+  #khataModal #khataNewPhone { flex: 1 1 105px !important; }
+  #khataModal #khataNewAmount { flex: 1 1 0 !important; }
+}
+
+
+/* ===== CSS section 14: khataMobileLayoutFix ===== */
+/* Mobile Khata layout: prevent narrow inputs, overflow and cramped ledger rows */
+#khataModalBackdrop,
+#khataDetailModalBackdrop {
+  padding: 10px !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+#khataModal,
+#khataDetailModal {
+  width: min(560px, 100%) !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  max-height: min(90dvh, 760px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+  padding: 48px 16px 18px !important;
+  gap: 0 !important;
+}
+#khataModal h3,
+#khataDetailModal h3 {
+  margin: 0 28px 14px !important;
+  line-height: 1.25 !important;
+  overflow-wrap: anywhere !important;
+}
+#khataModal #khataTotalBar {
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+}
+#khataModal #khataTotalBar span:first-child {
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+#khataModal #khataTotalAmt {
+  white-space: nowrap !important;
+  font-size: clamp(1rem, 4.2vw, 1.15rem) !important;
+}
+#khataModal > div[style*="display:flex"] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+#khataModal #khataNewName {
+  grid-column: 1 / -1 !important;
+}
+#khataModal #khataNewPhone,
+#khataModal #khataNewAmount {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#khataModal #khataAddBtn {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 44px !important;
+}
+#khataModal #khataList {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-height: 48dvh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+}
+#khataModal .khata-row {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: 12px 10px !important;
+  gap: 8px !important;
+  overflow-wrap: anywhere !important;
+}
+#khataModal .khata-row > div {
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+#khataModal .khata-row > div:last-child {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+#khataDetailModal #khataDetailPhone {
+  overflow-wrap: anywhere !important;
+}
+#khataDetailModal > div[style*="display:flex"] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#khataDetailModal #khataTxnAmount,
+#khataDetailModal #khataTxnNote {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#khataDetailModal #khataCreditBtn,
+#khataDetailModal #khataPaymentBtn,
+#khataDetailModal #khataWhatsAppBtn {
+  white-space: normal !important;
+  min-width: 0 !important;
+  min-height: 42px !important;
+  padding: 9px 8px !important;
+  line-height: 1.2 !important;
+}
+#khataDetailModal #khataTxnList {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-height: 42dvh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+}
+#khataDetailModal #khataTxnList .khata-transaction-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto 28px !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: 10px 8px !important;
+}
+#khataDetailModal #khataTxnList .khata-transaction-copy {
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+#khataDetailModal #khataTxnList .khata-transaction-amount {
+  white-space: nowrap !important;
+  font-size: .95rem !important;
+}
+#khataDetailModal #khataTxnList .history-delete-btn {
+  position: static !important;
+  transform: none !important;
+  padding: 4px !important;
+  width: 28px !important;
+  min-width: 28px !important;
+}
+#khataModal .modal-close,
+#khataDetailModal .modal-close {
+  top: 10px !important;
+  right: 10px !important;
+}
+@media (max-width: 360px) {
+  #khataModal,
+  #khataDetailModal {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  #khataDetailModal > div[style*="display:flex"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #khataDetailModal #khataCreditBtn,
+  #khataDetailModal #khataPaymentBtn,
+  #khataDetailModal #khataWhatsAppBtn {
+    grid-column: 1 / -1 !important;
+  }
+  #khataDetailModal #khataTxnList .khata-transaction-row {
+    grid-template-columns: minmax(0, 1fr) auto 24px !important;
+    gap: 5px !important;
+  }
+}
+
 </style>
+
+
+
+
+
+
+
+
+
+
 </head>
 <body>
   <div id="printableArea"></div>
@@ -1577,14 +2688,19 @@
           </div>
           
           <div id="multiSelectControls">
-            <label style="display:flex;align-items:center;gap:4px;margin-right:10px;">
-              <input type="checkbox" id="selectAllCheckbox" title="Select all" />
-              <span style="user-select:none;">Select all</span>
-            </label>
-            <div style="display:flex;gap:6px; flex-wrap:wrap;">
+            <div class="multi-select-actions">
                 <button type="button" id="shareSelectedBtn" disabled>📤 Share PDF</button>
                 <button type="button" id="exportSelectedBtn" disabled>💾 Export JSON</button>
                 <button type="button" id="deleteSelectedBtn" disabled>🗑️ Delete</button>
+            </div>
+            <div class="multi-select-top-row">
+              <label class="selection-action-btn" for="selectAllCheckbox">
+                <input type="checkbox" id="selectAllCheckbox" title="Select all visible products" />
+                <span>Select all</span>
+              </label>
+              <button type="button" class="selection-action-btn" id="clearSelectionBtn" title="Unselect every selected product" disabled>
+                <span aria-hidden="true">✖</span><span>Unselect all</span>
+              </button>
             </div>
             <span id="selectedCountText" style="color:var(--danger);font-weight:600;font-size:0.99em;margin-left:5px;"></span>
           </div>
@@ -1822,7 +2938,10 @@
           <option value="delete">Deletes</option>
         </select>
       </div>
-      <div style="color:var(--text-muted);font-size:.83em;margin-bottom:8px;">Newest first · synced from all devices · stored in <b>logs.json</b></div>
+      <div style="color:var(--text-muted);font-size:.83em;margin-bottom:8px;">Newest first · recent activity is kept in <b>logs.json</b>; older records are archived by month in <b>logs-archive/</b>.</div>
+      <div style="display:flex;justify-content:flex-end;margin:0 0 10px;">
+        <button type="button" class="rounded-sky-btn btn-small" id="downloadAllLogsBtn">⬇ Download full history</button>
+      </div>
       <div id="logsList" class="history-list" style="max-height:60vh;"></div>
     </div>
   </div>
@@ -2155,87 +3274,16 @@
     /****************************************************************
      * Service Worker & PWA (Offline Logic)
      ****************************************************************/
-    (function createManifestAndServiceWorker() {
-      const imgIcon = "https://raw.githubusercontent.com/ashardiyan/test/efd9e9135d6395b4c43b3588307488dfd7107fba/icons/ARE.png?v=2";
-      const manifestObj = {
-        name: "Al Rehman Electronics",
-        short_name: "ARE",
-        description: "Local-only dealer product listing (offline-first)",
-        start_url: "./index.html", 
-        display: "standalone",
-        background_color: "#f1f2f4",
-        theme_color: "#4b5563",
-        icons: [{ src: imgIcon, sizes: "192x192", type: "image/png" }, { src: imgIcon, sizes: "512x512", type: "image/png" }]
-      };
-      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
-      const manifestURL = URL.createObjectURL(manifestBlob);
-      (function setManifestLink() {
-        let existing = document.querySelector('link[rel="manifest"]');
-        if (!existing) { existing = document.createElement('link'); existing.rel = 'manifest'; document.head.appendChild(existing); }
-        existing.href = manifestURL;
-      })();
-
-      const swScript = `
-        const CACHE_NAME = 'local-dealer-cache-v36';
-        const OFFLINE_URL = self.registration.scope.endsWith('/') ? self.registration.scope + 'index.html' : self.registration.scope + '/index.html';
-        const FILES_TO_CACHE = [ OFFLINE_URL, './index.html' ];
-        
-        self.addEventListener('install', function(event) { 
-            event.waitUntil(caches.open(CACHE_NAME).then(function(cache) { return cache.addAll(FILES_TO_CACHE); })); 
-            self.skipWaiting(); 
+    (function registerServiceWorker() {
+      // A real same-origin worker is required for reliable PWA installation and
+      // updates; browsers do not reliably accept workers created from Blob URLs.
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+            .then(function(registration) { return registration.update(); })
+            .catch(function() {});
         });
-        
-        self.addEventListener('activate', function(event) { 
-            event.waitUntil(
-                caches.keys().then(function(cacheNames) {
-                    return Promise.all(
-                        cacheNames.map(function(cacheName) {
-                            if (cacheName !== CACHE_NAME) {
-                                return caches.delete(cacheName);
-                            }
-                        })
-                    );
-                }).then(() => self.clients.claim())
-            );
-        });
-        
-        // NETWORK FIRST, FALLBACK TO CACHE
-        self.addEventListener('fetch', function(event) {
-          if (event.request.method !== 'GET') return;
-          
-          // For page navigations, revalidate with the server instead of trusting
-          // the browser's HTTP cache — so a new upload to GitHub Pages shows up
-          // on the very next open, not 10 minutes later.
-          const req = (event.request.mode === 'navigate')
-            ? new Request(event.request, { cache: 'no-cache' })
-            : event.request;
-          event.respondWith(
-            fetch(req)
-              .then(function(response) {
-                // Online: Return response and update cache
-                if (!response || response.status !== 200 || response.type !== 'basic') {
-                    return response;
-                }
-                const resClone = response.clone();
-                caches.open(CACHE_NAME).then(cache => cache.put(event.request, resClone));
-                return response;
-              })
-              .catch(function() {
-                // Offline: Return cached version
-                return caches.match(event.request).then(function(response) {
-                    if (response) return response;
-                    // Fallback for navigation
-                    if (event.request.mode === 'navigate') return caches.match(OFFLINE_URL);
-                });
-              })
-          );
-        });
-      `;
-      try {
-        const swBlob = new Blob([swScript], { type: 'text/javascript' });
-        const swURL = URL.createObjectURL(swBlob);
-        if ('serviceWorker' in navigator) { window.addEventListener('load', function() { navigator.serviceWorker.register(swURL, { updateViaCache: 'none' }).then(reg => reg.update()).catch(()=>{}); }); }
-      } catch (e) {}
+      }
     })();
 
     window.addEventListener('DOMContentLoaded', function(){
@@ -2338,6 +3386,21 @@
                 }
                 setTimeout(()=>{},10); 
                 return; 
+            }
+
+            // If products are selected, consume this Back press by clearing the
+            // entire selection instead of allowing the PWA/browser to close.
+            if (selectedProductIds && selectedProductIds.size > 0) {
+                selectedProductIds.clear();
+                selectionBackStateActive = false;
+                refreshProductList();
+                updateMultiSelectControls();
+                return;
+            }
+
+            if (skipNextSelectionPopState) {
+                skipNextSelectionPopState = false;
+                return;
             }
 
             if (activeCategoryFilter) {
@@ -2765,6 +3828,37 @@
     const noProductsElem = document.getElementById('noProducts');
     let products = [];
     let selectedProductIds = new Set();
+    // One browser-history checkpoint represents the whole current product selection.
+    // Mobile/PWA Back consumes this checkpoint and clears all selected products.
+    let selectionBackStateActive = false;
+    let skipNextSelectionPopState = false;
+
+    function ensureSelectionBackState() {
+      if (selectionBackStateActive) return;
+      try {
+        const currentState = history.state && typeof history.state === 'object' ? history.state : {};
+        history.pushState({ ...currentState, productSelection: true }, document.title, window.location.href);
+        selectionBackStateActive = true;
+      } catch (e) {}
+    }
+
+    function releaseSelectionBackStateIfEmpty() {
+      if (selectedProductIds.size !== 0 || !selectionBackStateActive) return;
+      try {
+        if (history.state && history.state.productSelection) {
+          selectionBackStateActive = false;
+          skipNextSelectionPopState = true;
+          history.back();
+        }
+      } catch (e) {}
+    }
+
+    function clearAllProductSelection() {
+      selectedProductIds.clear();
+      refreshProductList();
+      updateMultiSelectControls();
+      releaseSelectionBackStateIfEmpty();
+    }
     
     let currentFilteredProducts = []; 
     let activeCategoryFilter = null; 
@@ -2991,19 +4085,24 @@ async function saveProductsToDB(productsArray) {
         arr.forEach(l => store.put(l));
         return new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
     }
+    const LOCAL_LOG_LIMIT = 3000;
+    const PENDING_LOG_QUEUE_LIMIT = 1000;
+
     async function addLogEntry(entry) {
         auditLogs.push(entry);
-        // Keep the complete audit trail; logs are append-only and synced to logs.json.
+        // Persist every new entry locally until cloud archive + active-log sync succeeds.
+        // The local database is trimmed only after the matching archive is safely uploaded.
         try { const db = await openDB(); const tx = db.transaction(STORE_LOGS, 'readwrite'); tx.objectStore(STORE_LOGS).put(entry); } catch(e){}
     }
-    // Queue of new local log entries waiting to be merged into the cloud logs.json
+    // Queue recent unsent entries. IndexedDB remains the durable offline queue if this
+    // convenience queue reaches its cap; syncLogs also reads auditLogs from IndexedDB.
     function queueLog(entry) {
         addLogEntry(entry);
         try {
             const k = 'dealer-gh-logq';
             const q = JSON.parse(localStorage.getItem(k) || '[]');
             q.push(entry);
-            localStorage.setItem(k, JSON.stringify(q));
+            localStorage.setItem(k, JSON.stringify(q.slice(-PENDING_LOG_QUEUE_LIMIT)));
         } catch(e){}
     }
     function genLogId() { return 'lg' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
@@ -3023,7 +4122,16 @@ async function saveProductsToDB(productsArray) {
 
     function escapeHTML(v) { if (typeof v !== "string") return v === undefined || v === null ? "" : String(v); return v.replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'" :'&#39;','"':'&quot;'}[c])); }
 
-    function handleCheckboxChange(productId, checked) { if (checked) selectedProductIds.add(productId); else selectedProductIds.delete(productId); updateMultiSelectControls(); }
+    function handleCheckboxChange(productId, checked) {
+      if (checked) {
+        if (selectedProductIds.size === 0) ensureSelectionBackState();
+        selectedProductIds.add(productId);
+      } else {
+        selectedProductIds.delete(productId);
+      }
+      updateMultiSelectControls();
+      releaseSelectionBackStateIfEmpty();
+    }
     
     function updateMultiSelectControls() {
       const multiSelectControls = document.getElementById('multiSelectControls');
@@ -3032,7 +4140,9 @@ async function saveProductsToDB(productsArray) {
       const exportSelectedBtn = document.getElementById('exportSelectedBtn');
       const selectedCountText = document.getElementById('selectedCountText');
       const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+      const clearSelectionBtn = document.getElementById('clearSelectionBtn');
       
+      if (clearSelectionBtn) clearSelectionBtn.disabled = selectedProductIds.size === 0;
       if (selectedProductIds.size > 0) { 
           multiSelectControls.classList.add('active'); 
           deleteSelectedBtn.disabled = false; 
@@ -3519,15 +4629,19 @@ async function saveProductsToDB(productsArray) {
       return li;
     }
 
-    document.getElementById("selectAllCheckbox").addEventListener("change", function() { 
-        if (this.checked) { 
-            currentFilteredProducts.forEach(prod => selectedProductIds.add(prod.id)); 
-        } else { 
-            currentFilteredProducts.forEach(prod => selectedProductIds.delete(prod.id)); 
-        } 
-        refreshProductList(); 
-        updateMultiSelectControls(); 
+    document.getElementById("selectAllCheckbox").addEventListener("change", function() {
+        if (this.checked) {
+            if (currentFilteredProducts.length && selectedProductIds.size === 0) ensureSelectionBackState();
+            currentFilteredProducts.forEach(prod => selectedProductIds.add(prod.id));
+        } else {
+            currentFilteredProducts.forEach(prod => selectedProductIds.delete(prod.id));
+        }
+        refreshProductList();
+        updateMultiSelectControls();
+        releaseSelectionBackStateIfEmpty();
     });
+
+    document.getElementById('clearSelectionBtn').addEventListener('click', clearAllProductSelection);
     
     document.getElementById("deleteSelectedBtn").onclick = function() { if (selectedProductIds.size === 0) return; if (!confirm(`Are you sure you want to delete ${selectedProductIds.size} selected item(s)?`)) return; 
         // FIX (audit consistency): single delete logs to the audit trail but bulk
@@ -3538,7 +4652,7 @@ async function saveProductsToDB(productsArray) {
             queueLog({ id: genLogId(), ts, device, productId: id, productName: (prod && prod.name) || '', action: 'delete', field: '', oldVal: '', newVal: '' });
             recordProductDeletion(id); 
         }); 
-        products = products.filter(p => !selectedProductIds.has(p.id)); selectedProductIds.clear(); saveProducts(); updateMultiSelectControls(); };
+        products = products.filter(p => !selectedProductIds.has(p.id)); selectedProductIds.clear(); saveProducts(); updateMultiSelectControls(); releaseSelectionBackStateIfEmpty(); };
 
     document.getElementById("shareSelectedBtn").onclick = function() {
         if (selectedProductIds.size === 0) return;
@@ -3550,66 +4664,118 @@ async function saveProductsToDB(productsArray) {
 
     // --- REFACTORED EXPORT LOGIC: ROBUST AND SHARED ---
     // UPDATED FOR MULTI-IMAGE SUPPORT
+    async function readPhotoBlobFromCache(ref) {
+        try {
+            const db = await openDB();
+            const tx = db.transaction(STORE_PHOTOCACHE, 'readonly');
+            return await new Promise((resolve) => {
+                const req = tx.objectStore(STORE_PHOTOCACHE).get(ref);
+                req.onsuccess = () => resolve(req.result && req.result.blob instanceof Blob ? req.result.blob : null);
+                req.onerror = () => resolve(null);
+            });
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function collectCloudPhotoRefs(items) {
+        const refs = new Set();
+        (Array.isArray(items) ? items : []).forEach(product => {
+            const photos = Array.isArray(product.photos) && product.photos.length
+                ? product.photos
+                : (product.photo ? [product.photo] : []);
+            photos.forEach(photo => {
+                if (typeof photo === 'string' && photo.startsWith('ghp:') && !photoMemCache.has(photo)) {
+                    refs.add(photo);
+                }
+            });
+        });
+        return [...refs];
+    }
+
+    async function prepareCloudPhotoRefs(items, timeoutMs = 15000) {
+        const refs = collectCloudPhotoRefs(items);
+        if (!refs.length) return [];
+        refs.forEach(ref => {
+            try {
+                if (typeof window.cloudQueuePhotoDownload === 'function') window.cloudQueuePhotoDownload(ref);
+            } catch (e) {}
+        });
+
+        const deadline = Date.now() + timeoutMs;
+        while (Date.now() < deadline) {
+            const pending = refs.filter(ref => !photoMemCache.has(ref));
+            if (!pending.length) return [];
+            await new Promise(resolve => setTimeout(resolve, 300));
+        }
+        return refs.filter(ref => !photoMemCache.has(ref));
+    }
+
+    async function blobToDataURL(blob) {
+        return await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(reader.error || new Error('Could not read a product photo.'));
+            reader.readAsDataURL(blob);
+        });
+    }
+
+    // Convert product photos to standalone data URLs for a portable JSON product backup.
+    // Cloud references are queued and awaited; an unavailable photo now fails visibly
+    // instead of silently becoming null in the backup.
     async function performExport(itemsToExport, filename) {
         try {
-            // Convert Blobs to Base64 for JSON storage
-            const dataToExport = await Promise.all(itemsToExport.map(async (p) => {
-                // Handle photos array
-                let photoDataArray = [];
-                if(p.photos && p.photos.length > 0) {
-                     photoDataArray = await Promise.all(p.photos.map(async (photo) => {
-                         // Cloud photo reference → pull the actual image from the local cache
-                         if (typeof photo === 'string' && photo.startsWith('ghp:')) {
-                             try {
-                                 const db = await openDB();
-                                 const tx = db.transaction(STORE_PHOTOCACHE, 'readonly');
-                                 const rec = await new Promise((res) => { const r = tx.objectStore(STORE_PHOTOCACHE).get(photo); r.onsuccess = () => res(r.result); r.onerror = () => res(null); });
-                                 photo = (rec && rec.blob) ? rec.blob : null;
-                             } catch(e) { photo = null; }
-                         }
-                         if (photo instanceof Blob) {
-                            return await new Promise((resolve) => {
-                                const reader = new FileReader();
-                                reader.onloadend = () => resolve(reader.result);
-                                reader.onerror = () => resolve(null);
-                                reader.readAsDataURL(photo);
-                            });
-                         }
-                         return photo; // already string or null
-                     }));
-                } 
-                // Legacy fallback
-                else if (p.photo) {
-                     let singlePhoto = p.photo;
-                     if(singlePhoto instanceof Blob) {
-                         singlePhoto = await new Promise((resolve) => {
-                                const reader = new FileReader();
-                                reader.onloadend = () => resolve(reader.result);
-                                reader.readAsDataURL(singlePhoto);
-                         });
-                     }
-                     photoDataArray.push(singlePhoto);
-                }
+            if (!Array.isArray(itemsToExport) || !itemsToExport.length) {
+                throw new Error('There are no products to export.');
+            }
 
-                // Remove legacy 'photo' key, only use 'photos'
+            const missingCloudPhotos = await prepareCloudPhotoRefs(itemsToExport, 15000);
+            if (missingCloudPhotos.length) {
+                throw new Error(
+                    `${missingCloudPhotos.length} cloud photo(s) could not be downloaded. ` +
+                    `Connect this device to the shared database, sync the photos, and export again.`
+                );
+            }
+
+            const dataToExport = await Promise.all(itemsToExport.map(async (p) => {
+                const photos = Array.isArray(p.photos) && p.photos.length
+                    ? p.photos
+                    : (p.photo ? [p.photo] : []);
+
+                const photoDataArray = await Promise.all(photos.map(async (photo) => {
+                    if (typeof photo === 'string' && photo.startsWith('ghp:')) {
+                        photo = await readPhotoBlobFromCache(photo);
+                        if (!(photo instanceof Blob)) {
+                            throw new Error('A product photo is missing from the local photo cache.');
+                        }
+                    }
+                    if (photo instanceof Blob) return await blobToDataURL(photo);
+                    if (photo === null || photo === undefined || photo === '') return null;
+                    return photo;
+                }));
+
                 const { photo, ...cleanP } = p;
                 return { ...cleanP, photos: photoDataArray };
             }));
 
             const dataStr = JSON.stringify(dataToExport, null, 2);
-            const blob = new Blob([dataStr], {type:"application/json"});
+            const blob = new Blob([dataStr], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
-            const a = document.createElement('a'); 
-            a.style.display='none'; 
-            a.href = url; 
-            a.download = filename; 
-            document.body.appendChild(a); 
-            a.click(); 
-            URL.revokeObjectURL(url); 
-            setTimeout(()=>{ document.body.removeChild(a); }, 200);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+
+            // Do not revoke immediately; some mobile browsers start the download asynchronously.
+            setTimeout(() => {
+                try { URL.revokeObjectURL(url); } catch (e) {}
+                if (a.parentNode) a.parentNode.removeChild(a);
+            }, 1800);
         } catch (err) {
-            console.error("Export failed:", err);
-            alert("Export failed: " + (err.message || "Unknown error"));
+            console.error('Export failed:', err);
+            alert('Export failed: ' + (err.message || 'Unknown error'));
         }
     }
 
@@ -3622,7 +4788,7 @@ async function saveProductsToDB(productsArray) {
       const now = new Date();
       const dateStr = now.toISOString().slice(0,10);
       const timeStr = now.toTimeString().slice(0,5).replace(/:/g, '-');
-      const filename = `dealer-backup-${dateStr}_${timeStr}.json`;
+      const filename = `dealer-products-backup-${dateStr}_${timeStr}.json`;
       
       await performExport(products, filename);
     };
@@ -3651,104 +4817,235 @@ async function saveProductsToDB(productsArray) {
     };
 
     // --- UPDATED IMPORT LOGIC: CONVERT BASE64 STRINGS BACK TO BLOBS (ARRAY SUPPORT) ---
+    async function photoBlobForCompare(photo) {
+      if (photo instanceof Blob) return photo;
+      if (typeof photo !== 'string') return null;
+
+      if (photo.startsWith('ghp:')) {
+        return await readPhotoBlobFromCache(photo);
+      }
+      if (photo.startsWith('data:')) {
+        try {
+          const response = await fetch(photo);
+          if (!response.ok) return null;
+          return await response.blob();
+        } catch (e) {
+          return null;
+        }
+      }
+      return null;
+    }
+
+    async function photoFingerprint(photo) {
+      if (photo === null || photo === undefined || photo === '') return 'empty';
+      const blob = await photoBlobForCompare(photo);
+      if (!blob) return typeof photo === 'string' ? `ref:${photo}` : 'unreadable-photo';
+
+      const buffer = await blob.arrayBuffer();
+      if (window.crypto && window.crypto.subtle) {
+        const digest = await window.crypto.subtle.digest('SHA-256', buffer);
+        return `${blob.type}:${blob.size}:${Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('')}`;
+      }
+
+      // Fallback checksum for older browsers without SubtleCrypto.
+      const bytes = new Uint8Array(buffer);
+      let hash = 2166136261;
+      for (let i = 0; i < bytes.length; i++) {
+        hash ^= bytes[i];
+        hash = Math.imul(hash, 16777619);
+      }
+      return `${blob.type}:${blob.size}:${(hash >>> 0).toString(16)}`;
+    }
+
+    function getProductPhotosForCompare(product) {
+      return Array.isArray(product.photos) && product.photos.length
+        ? product.photos
+        : (product.photo ? [product.photo] : []);
+    }
+
+    async function productPhotosEqual(existing, incoming) {
+      const oldPhotos = getProductPhotosForCompare(existing);
+      const newPhotos = getProductPhotosForCompare(incoming);
+      if (oldPhotos.length !== newPhotos.length) return false;
+
+      for (let i = 0; i < oldPhotos.length; i++) {
+        const oldPhoto = oldPhotos[i];
+        const newPhoto = newPhotos[i];
+        if (oldPhoto === newPhoto) continue;
+        const [oldHash, newHash] = await Promise.all([
+          photoFingerprint(oldPhoto),
+          photoFingerprint(newPhoto)
+        ]);
+        if (oldHash !== newHash) return false;
+      }
+      return true;
+    }
+
+    function normalizeImportedProduct(raw, index) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+        throw new Error(`Product ${index + 1} is not a valid product record.`);
+      }
+      if (typeof raw.name !== 'string' || !raw.name.trim()) {
+        throw new Error(`Product ${index + 1} is missing its name.`);
+      }
+
+      const product = { ...raw, name: raw.name.trim() };
+      if (product.id === undefined || product.id === null || product.id === '') product.id = genID();
+      if (typeof product.id !== 'string' && typeof product.id !== 'number') {
+        throw new Error(`Product "${product.name}" has an invalid ID.`);
+      }
+
+      const parseNonNegative = (value, field, fallback) => {
+        if (value === undefined || value === null || value === '') return fallback;
+        const number = Number(value);
+        if (!Number.isFinite(number) || number < 0) {
+          throw new Error(`Product "${product.name}" has an invalid ${field}.`);
+        }
+        return number;
+      };
+
+      product.mrp = parseNonNegative(product.mrp, 'MRP', 0);
+      product.qty = parseNonNegative(product.qty, 'quantity', 0);
+      product.cost = product.cost === undefined || product.cost === null || product.cost === ''
+        ? null
+        : parseNonNegative(product.cost, 'cost price', null);
+      product.barcode = product.barcode == null ? '' : String(product.barcode);
+      product.category = product.category == null ? '' : String(product.category);
+      product.notes = product.notes == null ? '' : String(product.notes);
+
+      if (!Array.isArray(product.photos)) product.photos = [];
+      if (!product.photos.length && product.photo) product.photos = [product.photo];
+      delete product.photo;
+      return product;
+    }
+
+    async function persistImportedProductCatalogue() {
+      await saveProductsToDB(products);
+      refreshProductList();
+      if (typeof cloudPushDebounced === 'function') cloudPushDebounced();
+      selectedProductIds.clear();
+      updateMultiSelectControls();
+      releaseSelectionBackStateIfEmpty();
+    }
+
     document.getElementById('hiddenImport').onchange = async function (e) {
       const fileInput = e.target;
       if (!fileInput.files || !fileInput.files.length) return;
       const file = fileInput.files[0];
 
-      if (!(file && (file.type === 'application/json' || /\.json$/i.test(file.name)))) { alert('Please select a valid .json backup file.'); return; }
-
       try {
-        let text = await file.text();
-        let importedArr = JSON.parse(text); 
-        if (!Array.isArray(importedArr)) throw new Error('Invalid file format. Data must be an array.');
-        
-        // Convert Base64 strings back to Blobs for efficiency
-        importedArr = await Promise.all(importedArr.map(async (p) => {
-            // Handle photos array
-            if (p.photos && Array.isArray(p.photos)) {
-                p.photos = await Promise.all(p.photos.map(async (photoStr) => {
-                    if (typeof photoStr === 'string' && photoStr.startsWith('data:')) {
-                        try {
-                            const res = await fetch(photoStr);
-                            return await res.blob();
-                        } catch(err) { return photoStr; }
-                    }
-                    return photoStr;
-                }));
-            } 
-            // Handle legacy photo string
-            else if (p.photo && typeof p.photo === 'string' && p.photo.startsWith('data:')) {
-                try {
-                    const res = await fetch(p.photo);
-                    const blob = await res.blob();
-                    p.photos = [blob];
-                    delete p.photo;
-                } catch(err) { /* fallback */ }
+        if (!(file && (file.type === 'application/json' || /\.json$/i.test(file.name)))) {
+          throw new Error('Please select a valid .json product backup file.');
+        }
+
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (!Array.isArray(parsed)) {
+          throw new Error('Invalid product backup. Expected a JSON array of products.');
+        }
+        if (!parsed.length) throw new Error('The selected product backup is empty.');
+
+        const importedArr = parsed.map((raw, index) => normalizeImportedProduct(raw, index));
+        const ids = new Set();
+        importedArr.forEach(product => {
+          const key = `${typeof product.id}:${String(product.id)}`;
+          if (ids.has(key)) throw new Error(`Duplicate product ID found: ${product.id}`);
+          ids.add(key);
+        });
+
+        // Convert data URLs to Blobs. Keep cloud references intact for the existing
+        // shared repository photo-download mechanism.
+        for (const product of importedArr) {
+          product.photos = await Promise.all(product.photos.map(async (photo) => {
+            if (typeof photo === 'string' && photo.startsWith('data:')) {
+              const response = await fetch(photo);
+              if (!response.ok) throw new Error(`Could not restore a photo for "${product.name}".`);
+              return await response.blob();
             }
-            // Ensure array exists
-            if(!p.photos) p.photos = [];
-            
-            return p;
-        }));
+            return photo;
+          }));
+        }
 
-        importedArr = importedArr.filter(p => p && typeof p === 'object' && p.name);
-        if (!importedArr.length) throw new Error('No valid products found in this file.');
-
-        const userWantsToMerge = confirm(`Found ${importedArr.length} products in file.\n\n• Click [OK] to MERGE.\n(Adds new items and updates existing ones. Safe.)\n\n• Click [Cancel] to REPLACE.\n(Deletes everything currently in app and restores backup.)`);
+        const userWantsToMerge = confirm(
+          `Found ${importedArr.length} products in file.\n\n` +
+          `• Click [OK] to MERGE.\n(Adds new items and updates existing ones.)\n\n` +
+          `• Click [Cancel] to REPLACE.\n(Replaces the current product catalogue.)`
+        );
 
         if (userWantsToMerge) {
-    const productMap = new Map();
-    products.forEach(p => productMap.set(p.id, p));
-    let addedCount = 0;
-    let updatedCount = 0;
-    let unchangedCount = 0;
-    
-    importedArr.forEach(p => {
-        if (!p.id) p.id = genID();
-        
-        if (productMap.has(p.id)) {
-            const existing = productMap.get(p.id);
-            
-            // Check if data actually changed
-            const hasChanged = (
-                existing.name !== p.name ||
-                existing.barcode !== p.barcode ||
-                existing.mrp !== p.mrp ||
-                existing.cost !== p.cost ||
-                existing.qty !== p.qty ||
-                existing.category !== p.category ||
-                existing.notes !== p.notes ||
-                (existing.photos?.length || 0) !== (p.photos?.length || 0)
-            );
-            
-            if (hasChanged) {
-                productMap.set(p.id, p);
+          const productMap = new Map();
+          products.forEach(p => productMap.set(p.id, p));
+          let addedCount = 0;
+          let updatedCount = 0;
+          let unchangedCount = 0;
+
+          for (const importedProduct of importedArr) {
+            const now = Date.now();
+            if (productMap.has(importedProduct.id)) {
+              const existing = productMap.get(importedProduct.id);
+              const scalarFields = ['name', 'barcode', 'mrp', 'cost', 'qty', 'category', 'notes'];
+              const scalarChanged = scalarFields.some(field => {
+                const oldValue = existing[field] == null ? '' : String(existing[field]);
+                const newValue = importedProduct[field] == null ? '' : String(importedProduct[field]);
+                return oldValue !== newValue;
+              });
+              const photosEqual = await productPhotosEqual(existing, importedProduct);
+
+              if (scalarChanged || !photosEqual) {
+                importedProduct.createdAt = importedProduct.createdAt || existing.createdAt || now;
+                importedProduct.updatedAt = now;
+                importedProduct.updatedBy = getDeviceName() || 'Import';
+                productMap.set(importedProduct.id, importedProduct);
                 updatedCount++;
-            } else {
+              } else {
                 unchangedCount++;
+              }
+            } else {
+              importedProduct.createdAt = importedProduct.createdAt || now;
+              importedProduct.updatedAt = now;
+              importedProduct.updatedBy = getDeviceName() || 'Import';
+              productMap.set(importedProduct.id, importedProduct);
+              addedCount++;
             }
+          }
+
+          products = Array.from(productMap.values());
+          await persistImportedProductCatalogue();
+
+          let message = `Import Successful!\n\n🆕 Added: ${addedCount}\n🔄 Updated: ${updatedCount}`;
+          if (unchangedCount > 0) message += `\n⏭️ Unchanged: ${unchangedCount}`;
+          alert(message);
         } else {
-            productMap.set(p.id, p);
-            addedCount++;
+          if (!confirm(
+            "⚠️ WARNING: This will DELETE all current products and replace them with the backup.\n\nAre you sure?"
+          )) return;
+
+          const incomingIds = new Set(importedArr.map(p => p.id));
+          // Explicit tombstones ensure removed local products are also removed from
+          // the shared GitHub catalogue on the next cloud sync.
+          products.forEach(existing => {
+            if (!incomingIds.has(existing.id) && typeof recordProductDeletion === 'function') {
+              recordProductDeletion(existing.id);
+            }
+          });
+
+          const restoredAt = Date.now();
+          products = importedArr.map(product => ({
+            ...product,
+            createdAt: product.createdAt || restoredAt,
+            updatedAt: restoredAt,
+            updatedBy: getDeviceName() || 'Restore'
+          }));
+
+          await persistImportedProductCatalogue();
+          alert(`Restore Successful! App now has ${products.length} products.`);
         }
-    });
-    
-    products = Array.from(productMap.values());
-    
-    let message = `Import Successful!\n\n🆕 Added: ${addedCount}\n🔄 Updated: ${updatedCount}`;
-    if (unchangedCount > 0) {
-        message += `\n⏭️ Unchanged: ${unchangedCount}`;
-    }
-    alert(message);
-    } else {
-            if(!confirm("⚠️ WARNING: This will DELETE all current products and replace them with the backup.\n\nAre you sure?")) { return; }
-            products = importedArr;
-            products.forEach(p => { if(!p.id) p.id = genID(); });
-            alert(`Restore Successful! App now has ${products.length} products.`);
-        }
-        saveProducts(); selectedProductIds.clear(); updateMultiSelectControls(); 
-      } catch (ex) { alert("Failed to import: " + (ex.message || ex)); }
+      } catch (ex) {
+        console.error('Import failed:', ex);
+        alert('Failed to import: ' + (ex.message || ex));
+      } finally {
+        fileInput.value = '';
+      }
     };
 
     const detailModalBackdrop = document.getElementById('detailModalBackdrop');
@@ -4363,7 +5660,10 @@ async function saveProductsToDB(productsArray) {
         try { if (!auditLogs.length) auditLogs = await loadLogsFromDB(); } catch(e){}
         renderLogsList();
         logsModalBackdrop.classList.remove('hide');
-        if (typeof syncLogs === 'function') setTimeout(syncLogs, 150); // pull latest from cloud
+        setTimeout(() => document.dispatchEvent(new Event('dealer:refresh-logs')), 150); // pull latest from cloud
+    };
+    document.getElementById('downloadAllLogsBtn').onclick = () => {
+        document.dispatchEvent(new Event('dealer:download-log-archive'));
     };
     document.getElementById('closeLogsBtn').onclick = () => logsModalBackdrop.classList.add('hide');
     document.getElementById('logsSearch').oninput = renderLogsList;
@@ -4779,7 +6079,11 @@ async function saveProductsToDB(productsArray) {
       updatePhotoPreviewUI();
       productModalBackdrop.classList.remove('hide');
       if (!document.body.classList.contains('modal-open')) { document.body.dataset.scrollY = window.scrollY; document.body.style.top = `-${window.scrollY}px`; document.body.classList.add('modal-open'); }
-      setTimeout(()=>prodName.focus(),150);
+      // Avoid opening the mobile keyboard automatically when the editor appears.
+      // On desktop, focus the first field for convenient keyboard entry.
+      if (window.matchMedia && window.matchMedia('(min-width: 761px)').matches) {
+        try { prodName.focus({ preventScroll: true }); } catch (e) { prodName.focus(); }
+      }
       firstSubmitAttempt = true;
     }
 
@@ -4947,9 +6251,21 @@ async function saveProductsToDB(productsArray) {
     }
     closeShareBtn.onclick = () => { shareModalBackdrop.classList.add('hide'); productsToShareQueue = []; };
 
+    // Product photos are appended in upload order by handleImageSelection().
+    // The final photos[] entry is therefore the most recently uploaded image.
+    function getLatestPdfProductPhoto(prod) {
+      const photos = Array.isArray(prod.photos) && prod.photos.length
+        ? prod.photos
+        : (prod.photo ? [prod.photo] : []);
+      for (let i = photos.length - 1; i >= 0; i--) {
+        if (photos[i]) return photos[i];
+      }
+      return null;
+    }
+
     function pdfProductPhoto(prod, className) {
       if (!chkPhoto.checked) return '';
-      let photo = (Array.isArray(prod.photos) && prod.photos.length ? prod.photos[0] : prod.photo);
+      const photo = getLatestPdfProductPhoto(prod);
       const src = photo ? getPhotoSrc(photo) : '';
       return src ? `<img class="${className}" src="${pdfEscape(src)}" alt="${pdfEscape(prod.name)}">` : '';
     }
@@ -4998,12 +6314,11 @@ async function saveProductsToDB(productsArray) {
       return items.map((prod, index) => {
         let photoHtml = '';
         if (chkPhoto.checked) {
-          const photos = Array.isArray(prod.photos) && prod.photos.length ? prod.photos : (prod.photo ? [prod.photo] : []);
-          const imgs = photos.map(p => {
-            const src = getPhotoSrc(p);
-            return src ? `<img src="${pdfEscape(src)}" class="print-product-img" alt="${pdfEscape(prod.name)}">` : '';
-          }).join('');
-          if (imgs) photoHtml = `<div class="print-gallery">${imgs}</div>`;
+          const latestPhoto = getLatestPdfProductPhoto(prod);
+          const latestSrc = latestPhoto ? getPhotoSrc(latestPhoto) : '';
+          if (latestSrc) {
+            photoHtml = `<div class="print-gallery"><img src="${pdfEscape(latestSrc)}" class="print-product-img" alt="${pdfEscape(prod.name)}"></div>`;
+          }
         }
         let rows = '';
         if (chkCategory.checked && prod.category) rows += `<tr><td class="print-label">Category</td><td>${pdfEscape(prod.category)}</td></tr>`;
@@ -5022,53 +6337,179 @@ async function saveProductsToDB(productsArray) {
 
     async function waitForPrintImages(container) {
       const images = Array.from(container.querySelectorAll('img'));
-      await Promise.all(images.map(img => {
-        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
-        return new Promise(resolve => {
-          const finish = () => resolve();
-          img.addEventListener('load', finish, { once:true });
-          img.addEventListener('error', finish, { once:true });
-          setTimeout(finish, 5000);
+      await Promise.all(images.map(async img => {
+        if (img.complete) return;
+        await new Promise(resolve => {
+          let finished = false;
+          const finish = () => {
+            if (finished) return;
+            finished = true;
+            clearTimeout(timer);
+            img.removeEventListener('load', finish);
+            img.removeEventListener('error', finish);
+            resolve();
+          };
+          const timer = setTimeout(finish, 7000);
+          img.addEventListener('load', finish, { once: true });
+          img.addEventListener('error', finish, { once: true });
         });
       }));
     }
 
+    function getLatestPdfCloudPhotoRefs(items) {
+      const refs = new Set();
+      (Array.isArray(items) ? items : []).forEach(product => {
+        const photo = getLatestPdfProductPhoto(product);
+        if (typeof photo === 'string' && photo.startsWith('ghp:') && !photoMemCache.has(photo)) {
+          refs.add(photo);
+        }
+      });
+      return [...refs];
+    }
+
+    async function prepareLatestPdfPhotos(items, timeoutMs = 15000) {
+      const refs = getLatestPdfCloudPhotoRefs(items);
+      if (!refs.length) return [];
+
+      refs.forEach(ref => {
+        try {
+          if (typeof window.cloudQueuePhotoDownload === 'function') window.cloudQueuePhotoDownload(ref);
+        } catch (e) {}
+      });
+
+      const deadline = Date.now() + timeoutMs;
+      while (Date.now() < deadline) {
+        const missing = refs.filter(ref => !photoMemCache.has(ref));
+        if (!missing.length) return [];
+        await new Promise(resolve => setTimeout(resolve, 300));
+      }
+      return refs.filter(ref => !photoMemCache.has(ref));
+    }
+
+    function buildPdfDocumentTitle(items) {
+      const names = (Array.isArray(items) ? items : [])
+        .map(item => String(item && item.name || '').trim())
+        .filter(Boolean);
+
+      let label = 'Product Catalogue';
+      if (names.length === 1) {
+        label = names[0];
+      } else if (names.length === 2) {
+        label = `${names[0]} + ${names[1]}`;
+      } else if (names.length > 2) {
+        label = `${names[0]} + ${names[1]} + ${names.length - 2} more products`;
+      }
+
+      // Remove characters invalid in common Save-as-PDF filenames.
+      label = label
+        .replace(/[<>:"/\\|?*\u0000-\u001F]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .replace(/[. ]+$/g, '')
+        .trim()
+        .slice(0, 115);
+
+      return `${label || 'Product Catalogue'} - Al Rehman Electronics`;
+    }
+
+    // Preserve the original page title while the browser's print/save dialog is open.
+    // Android/mobile browsers may execute the restore path after the print handler returns.
+    let pdfPreviousDocumentTitle = null;
+
+    function restorePdfDocumentTitle() {
+      if (pdfPreviousDocumentTitle !== null) {
+        document.title = pdfPreviousDocumentTitle;
+        pdfPreviousDocumentTitle = null;
+      }
+    }
+
+    let pdfCleanupTimer = null;
+    let pdfPrintPrepared = false;
+
     generatePdfBtn.onclick = async function() {
-      if (!productsToShareQueue.length) return;
+      if (!productsToShareQueue.length || generatePdfBtn.disabled) return;
+
       const printableArea = document.getElementById('printableArea');
       const layout = document.getElementById('pdfLayout').value;
       const paper = document.getElementById('pdfPaper').value;
       const orientation = document.getElementById('pdfOrientation').value;
+
+      // Values come only from the fixed select options in this dialog.
+      const allowedPapers = ['A4', 'Letter'];
+      const allowedOrientations = ['portrait', 'landscape'];
+      const safePaper = allowedPapers.includes(paper) ? paper : 'A4';
+      const safeOrientation = allowedOrientations.includes(orientation) ? orientation : 'portrait';
+
       const pageStyle = document.getElementById('pdfPageStyle') || document.createElement('style');
       pageStyle.id = 'pdfPageStyle';
-      pageStyle.textContent = `@media print { @page { size: ${paper} ${orientation}; margin: 0; } #printableArea { padding: 12mm !important; box-sizing: border-box !important; } }`;
+      pageStyle.textContent =
+        `@media print { @page { size: ${safePaper} ${safeOrientation}; margin: 0; } ` +
+        `#printableArea { padding: 12mm !important; box-sizing: border-box !important; } }`;
       if (!pageStyle.parentNode) document.head.appendChild(pageStyle);
+
       generatePdfBtn.disabled = true;
       const oldButtonText = generatePdfBtn.textContent;
       generatePdfBtn.textContent = 'Preparing PDF…';
+      pdfPrintPrepared = false;
+
       try {
         const items = [...productsToShareQueue];
-        printableArea.innerHTML = layout === 'details' ? buildDetailedPdf(items) : buildCataloguePdf(items);
+
+        // Queue cloud-hosted product photos and let the background downloader fill
+        // the photo cache before HTML is built. Cached/local photos are immediate.
+        const missingPhotos = await prepareLatestPdfPhotos(items, 15000);
+        if (missingPhotos.length) {
+          alert(
+            `${missingPhotos.length} cloud photo(s) are not available on this device yet. ` +
+            `The PDF will include the other available photos.`
+          );
+        }
+
+        printableArea.innerHTML = layout === 'details'
+          ? buildDetailedPdf(items)
+          : buildCataloguePdf(items);
+
         shareModalBackdrop.classList.add('hide');
         await waitForPrintImages(printableArea);
         if (document.fonts && document.fonts.ready) await document.fonts.ready;
-        // Allow the browser to finish laying out images before opening its Save as PDF dialog.
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+        // The browser uses document.title as its suggested Save as PDF filename.
+        // Set it to the selected product name(s) only while the print dialog is active.
+        restorePdfDocumentTitle();
+        pdfPreviousDocumentTitle = document.title;
+        document.title = buildPdfDocumentTitle(items);
+
+        // Give the print subsystem enough time to capture the rendered document.
+        pdfPrintPrepared = true;
+        if (pdfCleanupTimer) clearTimeout(pdfCleanupTimer);
+        pdfCleanupTimer = setTimeout(() => {
+          printableArea.innerHTML = '';
+          pdfCleanupTimer = null;
+          restorePdfDocumentTitle();
+          pdfPrintPrepared = false;
+        }, 60000);
+
         window.print();
         productsToShareQueue = [];
       } catch (err) {
         console.error('PDF preparation failed:', err);
-        alert('Could not prepare the PDF. Please try again.');
+        alert('Could not prepare the PDF. Please try again. ' + (err.message || ''));
       } finally {
         generatePdfBtn.disabled = false;
         generatePdfBtn.textContent = oldButtonText;
-        setTimeout(() => { printableArea.innerHTML = ''; }, 1200);
+        if (!pdfPrintPrepared) printableArea.innerHTML = '';
       }
     };
 
     window.addEventListener('afterprint', () => {
       const printableArea = document.getElementById('printableArea');
+      if (pdfCleanupTimer) {
+        clearTimeout(pdfCleanupTimer);
+        pdfCleanupTimer = null;
+      }
       if (printableArea) printableArea.innerHTML = '';
+      restorePdfDocumentTitle();
+      pdfPrintPrepared = false;
     });
 
     /****************************************************************
@@ -5702,60 +7143,245 @@ const EMBEDDED_CLOUD = { owner: "", repo: "", branch: "main", path: "products.js
   let logSyncBusy = false;
   function logsFileUrl() { const cfg = getRepoCfg(); return apiUrl({ ...cfg, path: 'logs.json' }); }
 
+  const CLOUD_ACTIVE_LOG_LIMIT = 5000;
+  const LOCAL_ACTIVE_LOG_LIMIT = 3000;
+  const LOG_ARCHIVE_FOLDER = 'logs-archive';
+
+  // Encode each path segment separately so nested archive paths work with the
+  // GitHub Contents API. The existing apiUrl() encodes the entire path as one segment.
+  function cloudContentsUrl(cfg, path) {
+    const safePath = String(path).split('/').map(encodeURIComponent).join('/');
+    return 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' +
+      encodeURIComponent(cfg.repo) + '/contents/' + safePath;
+  }
+
+  async function readCloudJsonFile(path, cfg) {
+    const url = cloudContentsUrl(cfg, path) + '?ref=' + encodeURIComponent(cfg.branch);
+    const res = await fetch(url, { headers: headers('application/vnd.github.object+json') });
+    if (res.status === 404) return { data: null, sha: null };
+    if (!res.ok) throw new Error('Could not read ' + path + ' (HTTP ' + res.status + ').');
+    const meta = await res.json();
+    const raw = meta && meta.content ? b64decodeUtf8(meta.content) : '';
+    if (!raw) return { data: {}, sha: meta.sha || null };
+    let data;
+    try { data = JSON.parse(raw); }
+    catch (e) { throw new Error('The cloud file ' + path + ' contains invalid JSON; no logs were removed.'); }
+    return { data, sha: meta.sha || null };
+  }
+
+  async function writeCloudJsonFile(path, data, sha, cfg) {
+    const body = {
+      message: 'Update ' + path + ' ' + new Date().toISOString(),
+      branch: cfg.branch,
+      content: b64encodeUtf8(JSON.stringify(data))
+    };
+    if (sha) body.sha = sha;
+    const res = await fetch(cloudContentsUrl(cfg, path), {
+      method: 'PUT',
+      headers: headers(),
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) {
+      const err = new Error('Could not save ' + path + ' (HTTP ' + res.status + ').');
+      err.retryable = res.status === 409 || res.status === 422 || res.status >= 500;
+      throw err;
+    }
+    return await res.json();
+  }
+
+  function normalizedLogMap(values) {
+    const map = {};
+    (Array.isArray(values) ? values : []).forEach(log => {
+      if (log && log.id) map[log.id] = log;
+    });
+    return map;
+  }
+
+  function sortedLogsFromMap(map) {
+    return Object.values(map || {}).filter(log => log && log.id)
+      .sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0) || String(a.id).localeCompare(String(b.id)));
+  }
+
+  function logArchiveMonth(log) {
+    const rawTs = Number(log && log.ts);
+    const date = new Date(Number.isFinite(rawTs) && rawTs > 0 ? rawTs : 0);
+    return date.getUTCFullYear() + '-' + String(date.getUTCMonth() + 1).padStart(2, '0');
+  }
+
+  async function pruneSyncedLogsInDB(syncedIds, keepIds) {
+    const db = await openDB();
+    const tx = db.transaction(STORE_LOGS, 'readwrite');
+    const store = tx.objectStore(STORE_LOGS);
+    const request = store.openCursor();
+    request.onsuccess = () => {
+      const cursor = request.result;
+      if (!cursor) return;
+      const log = cursor.value;
+      // Delete only records covered by the completed cloud sync and outside the
+      // local recent window. New events written during sync are never in syncedIds.
+      if (log && log.id && syncedIds.has(log.id) && !keepIds.has(log.id)) cursor.delete();
+      cursor.continue();
+    };
+    return new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error('Could not prune archived activity logs.'));
+      tx.onabort = () => reject(tx.error || new Error('Activity log pruning was aborted.'));
+    });
+  }
+
   async function syncLogs() {
-    if (logSyncBusy || !getToken() || !getRepoCfg()) return;
+    if (logSyncBusy || !getToken() || !getRepoCfg()) return false;
     logSyncBusy = true;
+    const cfg = getRepoCfg();
     try {
-      const cfg = getRepoCfg();
-      // pull existing logs.json (conditional)
-      const h = headers('application/vnd.github.object+json');
-      if (logsETag) h['If-None-Match'] = logsETag;
-      let remoteLogs = {}, sha = null, unchanged = false;
-      const res = await fetch(logsFileUrl() + '?ref=' + encodeURIComponent(cfg.branch), { headers: h });
-      if (res.status === 304) { unchanged = true; }
-      else if (res.status === 404) { /* no file yet */ }
-      else if (res.ok) {
-        const et = res.headers.get('etag'); if (et) logsETag = et;
-        const meta = await res.json();
-        sha = meta.sha;
-        let text = meta.content ? b64decodeUtf8(meta.content) : '';
-        try { const d = JSON.parse(text); remoteLogs = (d && d.logs) || {}; } catch(e) { remoteLogs = {}; }
-      } else { logSyncBusy = false; return; }
+      // Always fetch the current file so its SHA is available for a safe GitHub update.
+      const currentFile = await readCloudJsonFile('logs.json', cfg);
+      const remoteLogs = currentFile.data && currentFile.data.logs && typeof currentFile.data.logs === 'object'
+        ? currentFile.data.logs : {};
 
-      // local queue of new entries
       let localQueue = [];
-      try { localQueue = JSON.parse(localStorage.getItem('dealer-gh-logq') || '[]'); } catch(e){}
+      try {
+        const parsedQueue = JSON.parse(localStorage.getItem('dealer-gh-logq') || '[]');
+        if (Array.isArray(parsedQueue)) localQueue = parsedQueue;
+      } catch(e) {}
 
-      if (unchanged && localQueue.length === 0) { logSyncBusy = false; return; }
-
-      // union by id (logs are immutable, append-only)
+      // Merge by immutable log ID. This also recovers entries from IndexedDB when
+      // the bounded localStorage queue has rolled over while the device was offline.
       const merged = { ...remoteLogs };
-      localQueue.forEach(l => { if (l && l.id) merged[l.id] = l; });
-      // also fold in anything we have locally that the cloud lacks
-      auditLogs.forEach(l => { if (l && l.id && !merged[l.id]) merged[l.id] = l; });
+      localQueue.forEach(log => { if (log && log.id) merged[log.id] = log; });
+      auditLogs.forEach(log => { if (log && log.id && !merged[log.id]) merged[log.id] = log; });
 
-      // Preserve the full append-only audit trail; do not silently truncate older logs.
-      let entries = Object.values(merged).sort((a,b) => (a.ts||0) - (b.ts||0));
-      const mergedLogMap = {}; entries.forEach(l => { if (l && l.id) mergedLogMap[l.id] = l; });
+      const allEntries = sortedLogsFromMap(merged);
+      const splitAt = Math.max(0, allEntries.length - CLOUD_ACTIVE_LOG_LIMIT);
+      const entriesToArchive = allEntries.slice(0, splitAt);
+      const activeEntries = allEntries.slice(splitAt);
 
-      const newJson = JSON.stringify({ logs: mergedLogMap });
-      const oldJson = JSON.stringify({ logs: remoteLogs });
-      if (newJson !== oldJson) {
-        const body = { message: 'logs ' + new Date().toISOString(), branch: cfg.branch, content: b64encodeUtf8(newJson) };
-        if (sha) body.sha = sha;
-        const put = await fetch(logsFileUrl(), { method: 'PUT', headers: headers(), body: JSON.stringify(body) });
-        if (put.ok) { const o = await put.json(); logsETag = (o.content && o.content.etag) || null; }
-        else if (put.status === 409 || put.status === 422) { logsETag = null; logSyncBusy = false; setTimeout(syncLogs, 1500); return; }
+      // Move older records into immutable monthly files before shortening logs.json.
+      // A failed archive write aborts the sync, leaving logs.json and local data intact.
+      const archiveGroups = new Map();
+      entriesToArchive.forEach(log => {
+        const month = logArchiveMonth(log);
+        if (!archiveGroups.has(month)) archiveGroups.set(month, []);
+        archiveGroups.get(month).push(log);
+      });
+
+      for (const [month, monthLogs] of archiveGroups) {
+        const archivePath = LOG_ARCHIVE_FOLDER + '/' + month + '.json';
+        const archiveFile = await readCloudJsonFile(archivePath, cfg);
+        const existing = archiveFile.data && archiveFile.data.logs && typeof archiveFile.data.logs === 'object'
+          ? archiveFile.data.logs : {};
+        const archiveMap = { ...existing };
+        monthLogs.forEach(log => { archiveMap[log.id] = log; });
+        const before = JSON.stringify(sortedLogsFromMap(existing));
+        const after = JSON.stringify(sortedLogsFromMap(archiveMap));
+        if (before !== after) {
+          await writeCloudJsonFile(archivePath, { logs: archiveMap }, archiveFile.sha, cfg);
+        }
       }
 
-      // apply merged logs locally + clear the queue
-      auditLogs = entries;
-      try { await replaceLogsInDB(entries); } catch(e){}
-      try { localStorage.setItem('dealer-gh-logq', '[]'); } catch(e){}
-      if (typeof renderLogsList === 'function' && !document.getElementById('logsModalBackdrop').classList.contains('hide')) renderLogsList();
-    } catch(e) { console.error('Log sync failed', e); }
-    logSyncBusy = false;
+      // Only the most recent active window remains in logs.json.
+      const activeMap = normalizedLogMap(activeEntries);
+      const remoteNormalized = normalizedLogMap(Object.values(remoteLogs));
+      const activeChanged = JSON.stringify(sortedLogsFromMap(activeMap)) !==
+        JSON.stringify(sortedLogsFromMap(remoteNormalized));
+      if (activeChanged || !currentFile.data) {
+        await writeCloudJsonFile('logs.json', { logs: activeMap }, currentFile.sha, cfg);
+      }
+
+      // Cloud archive and active file are now safely committed. Keep a rolling
+      // local window, but preserve any log created while the network writes above
+      // were in flight. Those late records are deliberately not removed from DB
+      // or the pending queue and will be picked up by the next sync.
+      const syncedIds = new Set(allEntries.map(log => log.id));
+      const keepLocalEntries = activeEntries.slice(-LOCAL_ACTIVE_LOG_LIMIT);
+      const keepLocalIds = new Set(keepLocalEntries.map(log => log.id));
+      const lateEntries = auditLogs.filter(log => log && log.id && !syncedIds.has(log.id));
+      auditLogs = sortedLogsFromMap(normalizedLogMap(keepLocalEntries.concat(lateEntries)));
+      await pruneSyncedLogsInDB(syncedIds, keepLocalIds);
+
+      // Remove only queue rows included in this sync snapshot; never clear entries
+      // added while the archive upload or IndexedDB cleanup was running.
+      try {
+        const liveQueue = JSON.parse(localStorage.getItem('dealer-gh-logq') || '[]');
+        const stillPending = Array.isArray(liveQueue)
+          ? liveQueue.filter(log => log && log.id && !syncedIds.has(log.id))
+          : [];
+        localStorage.setItem('dealer-gh-logq', JSON.stringify(stillPending.slice(-PENDING_LOG_QUEUE_LIMIT)));
+      } catch(e) {}
+
+      if (typeof renderLogsList === 'function' &&
+          !document.getElementById('logsModalBackdrop').classList.contains('hide')) {
+        renderLogsList();
+      }
+      return true;
+    } catch(e) {
+      console.error('Log sync failed; local log data was retained:', e);
+      if (e && e.retryable) setTimeout(() => { syncLogs(); }, 2500);
+      return false;
+    } finally {
+      logSyncBusy = false;
+    }
   }
+
+  async function downloadCompleteLogArchive() {
+    const cfg = getRepoCfg();
+    if (!cfg || !getToken()) {
+      alert('Connect to Cloud Sync before downloading the full activity history.');
+      return;
+    }
+
+    const button = document.getElementById('downloadAllLogsBtn');
+    if (button) { button.disabled = true; button.textContent = 'Preparing archive…'; }
+
+    try {
+      const combined = {};
+      const current = await readCloudJsonFile('logs.json', cfg);
+      const currentMap = current.data && current.data.logs && typeof current.data.logs === 'object'
+        ? current.data.logs : {};
+      Object.values(currentMap).forEach(log => { if (log && log.id) combined[log.id] = log; });
+
+      const folderUrl = cloudContentsUrl(cfg, LOG_ARCHIVE_FOLDER) + '?ref=' + encodeURIComponent(cfg.branch);
+      const folderRes = await fetch(folderUrl, { headers: headers('application/vnd.github+json') });
+      if (folderRes.status !== 404 && !folderRes.ok) {
+        throw new Error('Could not list archived months (HTTP ' + folderRes.status + ').');
+      }
+      const files = folderRes.status === 404 ? [] : await folderRes.json();
+      for (const file of (Array.isArray(files) ? files : [])) {
+        if (!file || file.type !== 'file' || !/^\d{4}-\d{2}\.json$/.test(file.name || '')) continue;
+        const archive = await readCloudJsonFile(LOG_ARCHIVE_FOLDER + '/' + file.name, cfg);
+        const logs = archive.data && archive.data.logs && typeof archive.data.logs === 'object'
+          ? archive.data.logs : {};
+        Object.values(logs).forEach(log => { if (log && log.id) combined[log.id] = log; });
+      }
+
+      const all = sortedLogsFromMap(combined);
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        totalLogs: all.length,
+        logs: all
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Al-Rehman-Electronics-Activity-Logs-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      alert('Full activity archive prepared: ' + all.length + ' records.');
+    } catch(e) {
+      console.error('Activity archive download failed:', e);
+      alert('Could not download the full activity archive. ' + (e && e.message ? e.message : 'Please try again.'));
+    } finally {
+      if (button) { button.disabled = false; button.textContent = '⬇ Download full history'; }
+    }
+  }
+
+  document.addEventListener('dealer:download-log-archive', () => { downloadCompleteLogArchive(); });
+
+  // Keep the log-sync function private; the UI requests a refresh through an internal event.
+  document.addEventListener('dealer:refresh-logs', () => { syncLogs(); });
 
   async function serializeProduct(p, idx) {
     const out = {
@@ -6421,381 +8047,67 @@ const EMBEDDED_CLOUD = { owner: "", repo: "", branch: "main", path: "products.js
 })();
 </script>
 
-<script>
-/* Keep focused Add/Edit fields visible above the on-screen keyboard. */
-(function keepProductFieldsVisibleOnKeyboard() {
+
+
+
+
+
+
+
+
+
+<script id="productEditorSafeKeyboardScroll">
+(function () {
   const form = document.getElementById('productModal');
   const backdrop = document.getElementById('productModalBackdrop');
+  const viewport = window.visualViewport;
   if (!form || !backdrop) return;
-  function revealField(target) {
-    if (!target || !form.contains(target)) return;
-    window.setTimeout(() => {
-      try { target.scrollIntoView({ block:'nearest', behavior:'smooth' }); } catch(e) {}
-      const rect = target.getBoundingClientRect();
-      const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-      if (rect.bottom > viewportHeight - 18) form.scrollTop += rect.bottom - viewportHeight + 36;
-      else if (rect.top < 12) form.scrollTop -= 12 - rect.top;
-    }, 260);
+
+  let pending = false;
+
+  function isOpen() {
+    return !backdrop.classList.contains('hide');
   }
-  form.addEventListener('focusin', e => revealField(e.target));
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', () => {
-      const active = document.activeElement;
-      if (active && form.contains(active)) revealField(active);
-    });
+
+  function scrollActiveFieldIntoView() {
+    pending = false;
+    if (!isOpen()) return;
+
+    const field = document.activeElement;
+    if (!field || !form.contains(field) || !field.matches ||
+        !field.matches('input:not([type="file"]), textarea, select')) return;
+
+    const rect = field.getBoundingClientRect();
+    const formRect = form.getBoundingClientRect();
+    const viewTop = viewport ? viewport.offsetTop : 0;
+    const viewBottom = viewTop + (viewport ? viewport.height : window.innerHeight);
+
+    const visibleTop = Math.max(formRect.top + 44, viewTop + 8);
+    const visibleBottom = Math.min(formRect.bottom, viewBottom) - 16;
+
+    if (rect.bottom > visibleBottom) {
+      form.scrollTop += rect.bottom - visibleBottom + 18;
+    } else if (rect.top < visibleTop) {
+      form.scrollTop -= visibleTop - rect.top + 12;
+    }
+  }
+
+  function scheduleScroll() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(scrollActiveFieldIntoView);
+  }
+
+  form.addEventListener('focusin', function (event) {
+    if (event.target && form.contains(event.target)) {
+      window.setTimeout(scheduleScroll, 180);
+    }
+  });
+
+  if (viewport) {
+    viewport.addEventListener('resize', scheduleScroll, { passive: true });
   }
 })();
 </script>
-
-<style id="khataTextContrastFix">
-/* Force readable text throughout both Khata/Udhaar modals.
-   The app has a global .modal text rule, so scope this override by modal ID. */
-#khataModal *,
-#khataDetailModal * {
-  color: #f3f6fa !important;
-}
-#khataModal,
-#khataDetailModal,
-#khataModal .khata-row,
-#khataDetailModal .history-item {
-  color: #f3f6fa !important;
-}
-#khataModal .khata-row,
-#khataDetailModal .history-item {
-  background: #202a36 !important;
-  border: 1px solid #4a5868 !important;
-  border-radius: 10px !important;
-}
-#khataModal .khata-row { border-left: 3px solid #91a4b8 !important; }
-#khataModal input,
-#khataDetailModal input,
-#khataModal textarea,
-#khataDetailModal textarea {
-  color: #f3f6fa !important;
-  caret-color: #f3f6fa !important;
-}
-#khataModal input::placeholder,
-#khataDetailModal input::placeholder,
-#khataModal textarea::placeholder,
-#khataDetailModal textarea::placeholder {
-  color: #aebbc9 !important;
-  opacity: 1 !important;
-}
-/* Keep balance and transaction types visually distinct. */
-#khataModal #khataTotalAmt,
-#khataDetailModal #khataDetailBalance {
-  color: #ffd28a !important;
-}
-#khataDetailModal .history-item > div:first-child > div:first-child {
-  color: #ffd28a !important;
-}
-#khataModal #khataAddBtn,
-#khataDetailModal #khataCreditBtn {
-  color: #ffd28a !important;
-}
-#khataDetailModal #khataPaymentBtn {
-  color: #9af0c0 !important;
-}
-#khataDetailModal #khataWhatsAppBtn {
-  color: #9af0c0 !important;
-}
-#khataDetailModal #khataDeleteCustomerBtn,
-#khataModal #closeKhataBtn,
-#khataDetailModal #closeKhataDetailBtn,
-#khataModal .history-delete-btn,
-#khataDetailModal .history-delete-btn {
-  color: #ffb1b8 !important;
-}
-#khataModal .error,
-#khataDetailModal .error {
-  color: #ffb1b8 !important;
-}
-
-/* Direct styling for the Udhaar transaction ledger rows */
-#khataDetailModal #khataTxnList .khata-transaction-row,
-#khataDetailModal #khataTxnList .khata-transaction-row * {
-  color: #f3f6fa !important;
-}
-#khataDetailModal #khataTxnList .khata-transaction-type { font-weight: 700 !important; }
-#khataDetailModal #khataTxnList .khata-transaction-type:first-child { color: #ffd28a !important; }
-#khataDetailModal #khataTxnList .khata-transaction-meta,
-#khataDetailModal #khataTxnList .khata-transaction-note { color: #cbd5df !important; }
-#khataDetailModal #khataTxnList .khata-transaction-amount { color: #f8fafc !important; }
-#khataDetailModal #khataTxnList .history-delete-btn { color: #ffb1b8 !important; }
-</style>
-
-
-<style id="mainProductActionTransparentFix">
-/* Main product page: remove button fills from Edit and Share actions */
-.prod-card .prod-actions button,
-.product-card .prod-actions button,
-.prod-actions button[data-action="edit"],
-.prod-actions button[data-action="share"],
-.prod-actions .edit-btn,
-.prod-actions .share-btn {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-}
-/* Keep hover feedback subtle without restoring a solid button background. */
-.prod-card .prod-actions button:hover,
-.product-card .prod-actions button:hover,
-.prod-actions button[data-action="edit"]:hover,
-.prod-actions button[data-action="share"]:hover,
-.prod-actions .edit-btn:hover,
-.prod-actions .share-btn:hover {
-  background: rgba(255,255,255,.07) !important;
-  box-shadow: none !important;
-}
-/* Sales-history cross: transparent background and no red box. */
-#historyModal .history-delete-btn,
-#historyModal .history-delete-btn:hover,
-#historyModal .history-delete-btn:active {
-  background: transparent !important;
-  background-color: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  color: #ffb1b8 !important;
-}
-</style>
-
-<style id="khataMainModalLayoutFix">
-/* Customer Khata main screen: consistent charcoal theme and visible form hints */
-#khataModal {
-  background: #303b49 !important;
-  color: #f3f6fa !important;
-  border: 1px solid #586575 !important;
-}
-#khataModal h3,
-#khataModal #khataTotalBar,
-#khataModal #khataTotalBar span {
-  color: #f3f6fa !important;
-}
-#khataModal #khataTotalBar {
-  background: #3b4857 !important;
-  border: 1px solid #536273 !important;
-}
-#khataModal #khataTotalAmt {
-  color: #ffd28a !important;
-}
-#khataModal #khataNewName,
-#khataModal #khataNewPhone,
-#khataModal #khataNewAmount {
-  min-width: 0 !important;
-  min-height: 44px !important;
-  padding: 10px 12px !important;
-  box-sizing: border-box !important;
-  background: #202a36 !important;
-  color: #f8fafc !important;
-  border: 1px solid #647386 !important;
-  border-radius: 9px !important;
-  font-size: 14px !important;
-  opacity: 1 !important;
-}
-#khataModal #khataNewName::placeholder,
-#khataModal #khataNewPhone::placeholder,
-#khataModal #khataNewAmount::placeholder {
-  color: #c4ced9 !important;
-  -webkit-text-fill-color: #c4ced9 !important;
-  opacity: 1 !important;
-}
-#khataModal #khataNewName:focus,
-#khataModal #khataNewPhone:focus,
-#khataModal #khataNewAmount:focus {
-  border-color: #a8b8ca !important;
-  outline: 2px solid rgba(168,184,202,.2) !important;
-}
-#khataModal #khataAddBtn {
-  min-height: 44px !important;
-  color: #ffe3a3 !important;
-  background: #263241 !important;
-  border: 1px solid #657487 !important;
-}
-#khataModal .modal-close {
-  color: #ffb1b8 !important;
-}
-#khataModal #khataError {
-  color: #ffb1b8 !important;
-}
-@media (max-width: 420px) {
-  #khataModal > div[style*="display:flex"] {
-    column-gap: 8px !important;
-  }
-  #khataModal #khataNewName { flex: 1.2 1 120px !important; }
-  #khataModal #khataNewPhone { flex: 1 1 105px !important; }
-  #khataModal #khataNewAmount { flex: 1 1 0 !important; }
-}
-</style>
-<style id="khataMobileLayoutFix">
-/* Mobile Khata layout: prevent narrow inputs, overflow and cramped ledger rows */
-#khataModalBackdrop,
-#khataDetailModalBackdrop {
-  padding: 10px !important;
-  box-sizing: border-box !important;
-  align-items: center !important;
-  justify-content: center !important;
-  overflow-y: auto !important;
-  -webkit-overflow-scrolling: touch;
-}
-#khataModal,
-#khataDetailModal {
-  width: min(560px, 100%) !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  max-height: min(90dvh, 760px) !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  box-sizing: border-box !important;
-  padding: 48px 16px 18px !important;
-  gap: 0 !important;
-}
-#khataModal h3,
-#khataDetailModal h3 {
-  margin: 0 28px 14px !important;
-  line-height: 1.25 !important;
-  overflow-wrap: anywhere !important;
-}
-#khataModal #khataTotalBar {
-  width: 100% !important;
-  min-width: 0 !important;
-  gap: 8px !important;
-  box-sizing: border-box !important;
-}
-#khataModal #khataTotalBar span:first-child {
-  min-width: 0 !important;
-  overflow-wrap: anywhere !important;
-}
-#khataModal #khataTotalAmt {
-  white-space: nowrap !important;
-  font-size: clamp(1rem, 4.2vw, 1.15rem) !important;
-}
-#khataModal > div[style*="display:flex"] {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-  gap: 8px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-}
-#khataModal #khataNewName {
-  grid-column: 1 / -1 !important;
-}
-#khataModal #khataNewPhone,
-#khataModal #khataNewAmount {
-  width: 100% !important;
-  min-width: 0 !important;
-}
-#khataModal #khataAddBtn {
-  grid-column: 1 / -1 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  min-height: 44px !important;
-}
-#khataModal #khataList {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-height: 48dvh !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  -webkit-overflow-scrolling: touch;
-}
-#khataModal .khata-row {
-  width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-  padding: 12px 10px !important;
-  gap: 8px !important;
-  overflow-wrap: anywhere !important;
-}
-#khataModal .khata-row > div {
-  min-width: 0 !important;
-  overflow-wrap: anywhere !important;
-}
-#khataModal .khata-row > div:last-child {
-  flex: 0 0 auto !important;
-  white-space: nowrap !important;
-}
-#khataDetailModal #khataDetailPhone {
-  overflow-wrap: anywhere !important;
-}
-#khataDetailModal > div[style*="display:flex"] {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-  gap: 8px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-}
-#khataDetailModal #khataTxnAmount,
-#khataDetailModal #khataTxnNote {
-  width: 100% !important;
-  min-width: 0 !important;
-}
-#khataDetailModal #khataCreditBtn,
-#khataDetailModal #khataPaymentBtn,
-#khataDetailModal #khataWhatsAppBtn {
-  white-space: normal !important;
-  min-width: 0 !important;
-  min-height: 42px !important;
-  padding: 9px 8px !important;
-  line-height: 1.2 !important;
-}
-#khataDetailModal #khataTxnList {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-height: 42dvh !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  -webkit-overflow-scrolling: touch;
-}
-#khataDetailModal #khataTxnList .khata-transaction-row {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) auto 28px !important;
-  align-items: center !important;
-  gap: 8px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-  padding: 10px 8px !important;
-}
-#khataDetailModal #khataTxnList .khata-transaction-copy {
-  min-width: 0 !important;
-  overflow-wrap: anywhere !important;
-}
-#khataDetailModal #khataTxnList .khata-transaction-amount {
-  white-space: nowrap !important;
-  font-size: .95rem !important;
-}
-#khataDetailModal #khataTxnList .history-delete-btn {
-  position: static !important;
-  transform: none !important;
-  padding: 4px !important;
-  width: 28px !important;
-  min-width: 28px !important;
-}
-#khataModal .modal-close,
-#khataDetailModal .modal-close {
-  top: 10px !important;
-  right: 10px !important;
-}
-@media (max-width: 360px) {
-  #khataModal,
-  #khataDetailModal {
-    padding-left: 12px !important;
-    padding-right: 12px !important;
-  }
-  #khataDetailModal > div[style*="display:flex"] {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-  #khataDetailModal #khataCreditBtn,
-  #khataDetailModal #khataPaymentBtn,
-  #khataDetailModal #khataWhatsAppBtn {
-    grid-column: 1 / -1 !important;
-  }
-  #khataDetailModal #khataTxnList .khata-transaction-row {
-    grid-template-columns: minmax(0, 1fr) auto 24px !important;
-    gap: 5px !important;
-  }
-}
-</style>
 </body>
 </html>
