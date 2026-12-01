@@ -1342,8 +1342,8 @@
 }
 #historyModal .history-delete-btn {
   color: #fff !important;
-  background: #a93642 !important;
-  border: 1px solid #d16a73 !important;
+  background: transparent !important;
+  border: none !important;
 }
 #historyModal .modal-close {
   color: #fff !important;
@@ -4162,13 +4162,13 @@ async function saveProductsToDB(productsArray) {
         txns.forEach(t => {
             const d = new Date(t.ts||0);
             const isCredit = t.type === 'credit';
-            html += `<div class="history-item">
-                <div>
-                    <div style="font-weight:700;color:${isCredit ? 'var(--warning)' : 'var(--success)'};">${isCredit ? '➕ Udhaar' : '➖ Payment'}</div>
-                    <div class="history-meta">${d.toLocaleDateString()} ${d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}${t.device ? ' · by <b style="color:var(--accent2)">' + escapeHTML(t.device) + '</b>' : ''}</div>
-                    ${t.note ? '<div class="history-meta">' + escapeHTML(t.note) + '</div>' : ''}
+            html += `<div class="history-item khata-transaction-row" style="color:#f3f6fa !important;">
+                <div class="khata-transaction-copy" style="color:#f3f6fa !important;">
+                    <div class="khata-transaction-type" style="font-weight:700;color:${isCredit ? '#ffd28a' : '#9af0c0'} !important;">${isCredit ? '➕ Udhaar' : '➖ Payment'}</div>
+                    <div class="khata-transaction-meta" style="color:#cbd5df !important;">${d.toLocaleDateString()} ${d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}${t.device ? ' · by <b style="color:#dbeafe !important;">' + escapeHTML(t.device) + '</b>' : ''}</div>
+                    ${t.note ? '<div class="khata-transaction-note" style="color:#cbd5df !important;">' + escapeHTML(t.note) + '</div>' : ''}
                 </div>
-                <div style="font-weight:900;">${fmtRs(t.amount)}</div>
+                <div class="khata-transaction-amount" style="font-weight:900;color:#f8fafc !important;">${fmtRs(t.amount)}</div>
                 <button class="history-delete-btn" data-txn="${escapeHTML(t.id)}" title="Delete entry">✖</button>
             </div>`;
         });
@@ -6448,50 +6448,114 @@ const EMBEDDED_CLOUD = { owner: "", repo: "", branch: "main", path: "products.js
 </script>
 
 <style id="khataTextContrastFix">
-/* Khata / Udhaar ledger: override the older light-theme text rules */
+/* Force readable text throughout both Khata/Udhaar modals.
+   The app has a global .modal text rule, so scope this override by modal ID. */
+#khataModal *,
+#khataDetailModal * {
+  color: #f3f6fa !important;
+}
 #khataModal,
 #khataDetailModal,
-#khataList,
-#khataTxnList {
+#khataModal .khata-row,
+#khataDetailModal .history-item {
   color: #f3f6fa !important;
 }
 #khataModal .khata-row,
 #khataDetailModal .history-item {
   background: #202a36 !important;
-  color: #f3f6fa !important;
   border: 1px solid #4a5868 !important;
-  border-left: 3px solid #91a4b8 !important;
   border-radius: 10px !important;
 }
-#khataModal .khata-row > div,
-#khataModal .khata-row > div > div,
-#khataDetailModal .history-item > div,
-#khataDetailModal .history-item > div > div {
+#khataModal .khata-row { border-left: 3px solid #91a4b8 !important; }
+#khataModal input,
+#khataDetailModal input,
+#khataModal textarea,
+#khataDetailModal textarea {
   color: #f3f6fa !important;
+  caret-color: #f3f6fa !important;
 }
-#khataModal .khata-row > div:last-child,
-#khataDetailModal .history-item > div:last-of-type {
-  color: #f3f6fa !important;
+#khataModal input::placeholder,
+#khataDetailModal input::placeholder,
+#khataModal textarea::placeholder,
+#khataDetailModal textarea::placeholder {
+  color: #aebbc9 !important;
+  opacity: 1 !important;
 }
-#khataModal .khata-row div[style*="text-muted"],
-#khataDetailModal .history-meta,
-#khataDetailModal .history-meta b {
-  color: #c6d0db !important;
-}
-/* Preserve clear meaning with distinct, readable ledger status colors */
-#khataDetailModal .history-item div[style*="var(--warning)"] {
+/* Keep balance and transaction types visually distinct. */
+#khataModal #khataTotalAmt,
+#khataDetailModal #khataDetailBalance {
   color: #ffd28a !important;
 }
-#khataDetailModal .history-item div[style*="var(--success)"] {
+#khataDetailModal .history-item > div:first-child > div:first-child {
+  color: #ffd28a !important;
+}
+#khataModal #khataAddBtn,
+#khataDetailModal #khataCreditBtn {
+  color: #ffd28a !important;
+}
+#khataDetailModal #khataPaymentBtn {
   color: #9af0c0 !important;
 }
-#khataModal #khataTotalBar,
-#khataDetailModal #khataDetailBalance {
+#khataDetailModal #khataWhatsAppBtn {
+  color: #9af0c0 !important;
+}
+#khataDetailModal #khataDeleteCustomerBtn,
+#khataModal #closeKhataBtn,
+#khataDetailModal #closeKhataDetailBtn,
+#khataModal .history-delete-btn,
+#khataDetailModal .history-delete-btn {
+  color: #ffb1b8 !important;
+}
+#khataModal .error,
+#khataDetailModal .error {
+  color: #ffb1b8 !important;
+}
+
+/* Direct styling for the Udhaar transaction ledger rows */
+#khataDetailModal #khataTxnList .khata-transaction-row,
+#khataDetailModal #khataTxnList .khata-transaction-row * {
   color: #f3f6fa !important;
 }
-#khataModal .modal-close,
-#khataDetailModal .modal-close {
-  color: #f3f6fa !important;
+#khataDetailModal #khataTxnList .khata-transaction-type { font-weight: 700 !important; }
+#khataDetailModal #khataTxnList .khata-transaction-type:first-child { color: #ffd28a !important; }
+#khataDetailModal #khataTxnList .khata-transaction-meta,
+#khataDetailModal #khataTxnList .khata-transaction-note { color: #cbd5df !important; }
+#khataDetailModal #khataTxnList .khata-transaction-amount { color: #f8fafc !important; }
+#khataDetailModal #khataTxnList .history-delete-btn { color: #ffb1b8 !important; }
+</style>
+
+
+<style id="mainProductActionTransparentFix">
+/* Main product page: remove button fills from Edit and Share actions */
+.prod-card .prod-actions button,
+.product-card .prod-actions button,
+.prod-actions button[data-action="edit"],
+.prod-actions button[data-action="share"],
+.prod-actions .edit-btn,
+.prod-actions .share-btn {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+/* Keep hover feedback subtle without restoring a solid button background. */
+.prod-card .prod-actions button:hover,
+.product-card .prod-actions button:hover,
+.prod-actions button[data-action="edit"]:hover,
+.prod-actions button[data-action="share"]:hover,
+.prod-actions .edit-btn:hover,
+.prod-actions .share-btn:hover {
+  background: rgba(255,255,255,.07) !important;
+  box-shadow: none !important;
+}
+/* Sales-history cross: transparent background and no red box. */
+#historyModal .history-delete-btn,
+#historyModal .history-delete-btn:hover,
+#historyModal .history-delete-btn:active {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffb1b8 !important;
 }
 </style>
 
