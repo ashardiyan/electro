@@ -51,7 +51,9 @@
       background: linear-gradient(120deg, var(--bg1) 0%, var(--bg2) 60%, var(--bg3) 100%);
       color: var(--text);
       min-height: 100vh;
-    overscroll-behavior-y: none; /* Prevent pull-to-refresh on mobile */
+      /* Keep Android's top-edge system gestures responsive while containing
+         page overscroll so the PWA does not chain unwanted scroll actions. */
+      overscroll-behavior-y: contain;
     }
     body { display:flex; flex-direction:column; min-height:100vh; }
     .container { max-width:640px; margin:0 auto; padding:34px 12px 54px; width:100%; box-sizing:border-box; }
@@ -1097,8 +1099,22 @@
       .print-footer { margin-top:18px; }
     }
 
+    @supports not (height: 100dvh) {
+      @media (display-mode: fullscreen) {
+        html, body, #dealerApp { min-height:100vh; }
+      }
+    }
+
     @media (display-mode: fullscreen) {
-      html, body { min-height:100%; }
+      /* Android temporarily changes the available viewport when system bars /
+         the notification shade are pulled down. Dynamic viewport units keep
+         fixed app UI and the bottom navigation aligned to the visible screen. */
+      html, body {
+        min-height:100dvh;
+        overscroll-behavior-y:contain;
+      }
+      body { min-height:100dvh; }
+      #dealerApp { min-height:100dvh; }
     }
 
     body.modal-open {
@@ -3301,7 +3317,7 @@
       })();
 
       const swScript = `
-        const CACHE_NAME = 'local-dealer-cache-v49';
+        const CACHE_NAME = 'local-dealer-cache-v50';
         const OFFLINE_URL = self.registration.scope.endsWith('/') ? self.registration.scope + 'index.html' : self.registration.scope + '/index.html';
         const FILES_TO_CACHE = [ OFFLINE_URL, './index.html' ];
         
