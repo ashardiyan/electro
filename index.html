@@ -1252,6 +1252,103 @@
     }
 </style>
 
+<style id="sharePdfContrastFix">
+/* Share Product PDF modal: enforce readable contrast across every control */
+#shareModal {
+  background: linear-gradient(145deg, #46515e 0%, #303a46 100%) !important;
+  color: #f5f7fa !important;
+  border: 1px solid #687583 !important;
+}
+#shareModal h3,
+#shareModal p,
+#shareModal label,
+#shareModal label span,
+#shareModal .share-option-row,
+#shareModal .share-option-row span,
+#shareModal #shareSubtitle,
+#shareModal .modal-btnbar,
+#shareModal small,
+#shareModal strong {
+  color: #f5f7fa !important;
+}
+#shareModal #shareSubtitle {
+  color: #dce3eb !important;
+}
+#shareModal select,
+#shareModal select option,
+#shareModal input:not([type="checkbox"]):not([type="radio"]),
+#shareModal textarea {
+  background: #252f3b !important;
+  color: #f8fafc !important;
+  border: 1px solid #778493 !important;
+}
+#shareModal select:focus,
+#shareModal input:focus,
+#shareModal textarea:focus {
+  outline: 2px solid #aebdce !important;
+  outline-offset: 1px;
+}
+#shareModal .share-option-row {
+  background: #27323e !important;
+  border: 1px solid #465362 !important;
+}
+#shareModal .share-option-row:hover {
+  background: #354352 !important;
+}
+#shareModal .share-option-row input[type="checkbox"] {
+  accent-color: #c4d0dc !important;
+}
+#shareModal .modal-close {
+  color: #ffffff !important;
+}
+#shareModal #generatePdfBtn {
+  color: #ffffff !important;
+}
+</style>
+<style id="salesHistoryContrastFix">
+/* Sales History modal: readable text on the charcoal theme */
+#historyModal {
+  background: linear-gradient(145deg,#46515e 0%,#303a46 100%) !important;
+  color: #f5f7fa !important;
+  border: 1px solid #687583 !important;
+}
+#historyModal h3,
+#historyModal p,
+#historyModal label,
+#historyModal .history-item,
+#historyModal .history-item > div,
+#historyModal .history-item div[style*="font-weight"],
+#historyModal .history-meta,
+#historyModal #historyList > div:not(.history-item) {
+  color: #f3f6fa !important;
+}
+#historyModal .history-item {
+  background: #202a36 !important;
+  border: 1px solid #4a5868 !important;
+  border-left: 3px solid #91a4b8 !important;
+  border-radius: 10px !important;
+}
+#historyModal .history-meta {
+  color: #c6d0db !important;
+}
+#historyModal .history-meta b {
+  color: #e5edf5 !important;
+}
+#historyModal .history-item div[style*="color:var(--text-muted)"] {
+  color: #c6d0db !important;
+}
+#historyModal .history-profit {
+  font-weight: 700;
+}
+#historyModal .history-delete-btn {
+  color: #fff !important;
+  background: #a93642 !important;
+  border: 1px solid #d16a73 !important;
+}
+#historyModal .modal-close {
+  color: #fff !important;
+}
+</style>
 </head>
 <body>
   <div id="printableArea"></div>
@@ -6154,6 +6251,22 @@ const EMBEDDED_CLOUD = { owner: "", repo: "", branch: "main", path: "products.js
       btn.classList.toggle('active', btn.dataset.nav === key);
     });
   }
+  function syncNavAfterBack() {
+    // The bottom navigation should reflect the actual mode after browser/PWA Back.
+    // If Quick Sell has ended, clear its highlighted tab and return to Products.
+    const sellModeOn = !!document.body.classList.contains('quick-sell-active');
+    if (!sellModeOn) setActive('products');
+    else setActive('sell');
+  }
+  window.addEventListener('popstate', function() {
+    window.setTimeout(syncNavAfterBack, 0);
+  });
+  const modeObserver = new MutationObserver(function() {
+    if (document.body.classList.contains('quick-sell-active')) setActive('sell');
+    else if (nav.querySelector('[data-nav="sell"].active')) setActive('products');
+  });
+  modeObserver.observe(document.body, { attributes:true, attributeFilter:['class'] });
+
   if (desktopMore) {
     desktopMore.addEventListener('click', function(event) {
       event.stopPropagation();
