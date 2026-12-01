@@ -1348,6 +1348,80 @@
 #historyModal .modal-close {
   color: #fff !important;
 }
+/* Keep the history heading and close control visible while long sales lists scroll */
+#historyModal {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: min(88dvh, 900px) !important;
+  overflow: hidden !important;
+}
+#historyModal #historyList {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: min(68dvh, 720px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+  padding: 2px 5px 12px 2px;
+}
+#historyModal #historyList .history-item { flex: 0 0 auto; }
+@media (max-width: 760px) {
+  #historyModal { width: calc(100vw - 24px) !important; max-height: 86dvh !important; }
+  #historyModal #historyList { max-height: 68dvh !important; }
+}
+</style>
+<style id="modalKeyboardAndDetailContrastFix">
+/* Product add/edit modal: keep fields reachable while the mobile keyboard is open */
+@media (max-width: 760px) {
+  #productModalBackdrop {
+    align-items:flex-start !important;
+    overflow-y:auto !important;
+    -webkit-overflow-scrolling:touch;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(18px, env(safe-area-inset-bottom)) !important;
+  }
+  #productModal {
+    width:100% !important;
+    max-height:calc(100dvh - 24px) !important;
+    max-height:calc(100vh - 24px) !important;
+    overflow-y:auto !important;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    scroll-padding-bottom:180px;
+    margin:0 auto !important;
+  }
+  #productModal input,
+  #productModal textarea,
+  #productModal select {
+    scroll-margin-top:22px;
+    scroll-margin-bottom:190px;
+  }
+}
+@supports (height: 100dvh) {
+  @media (max-width:760px) {
+    #productModal { max-height:calc(100dvh - 24px) !important; }
+  }
+}
+/* Product detail fields, especially barcode and notes, on the dark-grey modal */
+#detailModal, #detailModalBody { color:#f4f7fb !important; }
+#detailModalBody,
+#detailModalBody *:not(svg):not(path) { color:#f1f5f9; }
+#detailModalBody input,
+#detailModalBody textarea,
+#detailModalBody select,
+#detailModalBody pre,
+#detailModalBody code {
+  color:#f8fafc !important;
+  background:#202a36 !important;
+  border-color:#657383 !important;
+}
+#detailModalBody .detail-label,
+#detailModalBody .detail-value,
+#detailModalBody [class*="barcode"],
+#detailModalBody [class*="note"] {
+  color:#f4f7fb !important;
+}
 </style>
 </head>
 <body>
@@ -2102,7 +2176,7 @@
       })();
 
       const swScript = `
-        const CACHE_NAME = 'local-dealer-cache-v34';
+        const CACHE_NAME = 'local-dealer-cache-v36';
         const OFFLINE_URL = self.registration.scope.endsWith('/') ? self.registration.scope + 'index.html' : self.registration.scope + '/index.html';
         const FILES_TO_CACHE = [ OFFLINE_URL, './index.html' ];
         
@@ -2160,7 +2234,7 @@
       try {
         const swBlob = new Blob([swScript], { type: 'text/javascript' });
         const swURL = URL.createObjectURL(swBlob);
-        if ('serviceWorker' in navigator) { window.addEventListener('load', function() { navigator.serviceWorker.register(swURL); }); }
+        if ('serviceWorker' in navigator) { window.addEventListener('load', function() { navigator.serviceWorker.register(swURL, { updateViaCache: 'none' }).then(reg => reg.update()).catch(()=>{}); }); }
       } catch (e) {}
     })();
 
@@ -2608,6 +2682,16 @@
       if (refreshAllBtn.classList.contains('spinning')) return;
       refreshAllBtn.classList.add('spinning');
       try {
+        // Check GitHub Pages for a newer app shell and activate any waiting worker.
+        if ('serviceWorker' in navigator) {
+          try {
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg) {
+              await reg.update();
+              if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+            }
+          } catch(updateError) { console.warn('App update check failed:', updateError); }
+        }
         // 1) force a cloud sync if connected (this also pulls others' edits)
         if (typeof cloudForceSync === 'function') {
           try { await cloudForceSync(); } catch(e){}
@@ -2909,8 +2993,7 @@ async function saveProductsToDB(productsArray) {
     }
     async function addLogEntry(entry) {
         auditLogs.push(entry);
-        // keep memory bounded; full history still lives in the cloud logs.json
-        if (auditLogs.length > 3000) auditLogs = auditLogs.slice(-3000);
+        // Keep the complete audit trail; logs are append-only and synced to logs.json.
         try { const db = await openDB(); const tx = db.transaction(STORE_LOGS, 'readwrite'); tx.objectStore(STORE_LOGS).put(entry); } catch(e){}
     }
     // Queue of new local log entries waiting to be merged into the cloud logs.json
@@ -2920,7 +3003,7 @@ async function saveProductsToDB(productsArray) {
             const k = 'dealer-gh-logq';
             const q = JSON.parse(localStorage.getItem(k) || '[]');
             q.push(entry);
-            localStorage.setItem(k, JSON.stringify(q.slice(-1000)));
+            localStorage.setItem(k, JSON.stringify(q));
         } catch(e){}
     }
     function genLogId() { return 'lg' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
@@ -5651,12 +5734,11 @@ const EMBEDDED_CLOUD = { owner: "", repo: "", branch: "main", path: "products.js
       // also fold in anything we have locally that the cloud lacks
       auditLogs.forEach(l => { if (l && l.id && !merged[l.id]) merged[l.id] = l; });
 
-      // cap stored cloud logs to most recent ~5000 to keep the file reasonable
+      // Preserve the full append-only audit trail; do not silently truncate older logs.
       let entries = Object.values(merged).sort((a,b) => (a.ts||0) - (b.ts||0));
-      if (entries.length > 5000) entries = entries.slice(-5000);
-      const cappedMap = {}; entries.forEach(l => cappedMap[l.id] = l);
+      const mergedLogMap = {}; entries.forEach(l => { if (l && l.id) mergedLogMap[l.id] = l; });
 
-      const newJson = JSON.stringify({ logs: cappedMap });
+      const newJson = JSON.stringify({ logs: mergedLogMap });
       const oldJson = JSON.stringify({ logs: remoteLogs });
       if (newJson !== oldJson) {
         const body = { message: 'logs ' + new Date().toISOString(), branch: cfg.branch, content: b64encodeUtf8(newJson) };
@@ -6259,7 +6341,15 @@ const EMBEDDED_CLOUD = { owner: "", repo: "", branch: "main", path: "products.js
     else setActive('sell');
   }
   window.addEventListener('popstate', function() {
-    window.setTimeout(syncNavAfterBack, 0);
+    // Back from the Sell/Quick Sell screen exits that mode and clears its tab highlight.
+    if (nav.querySelector('[data-nav="sell"].active') || document.body.classList.contains('quick-sell-active')) {
+      if (typeof isQuickSellMode !== 'undefined' && isQuickSellMode) isQuickSellMode = false;
+      document.body.classList.remove('quick-sell-active');
+      const sellToggle = document.getElementById('quickSellToggleBtn');
+      if (sellToggle) sellToggle.classList.remove('active');
+      setActive('products');
+    }
+    window.setTimeout(syncNavAfterBack, 30);
   });
   const modeObserver = new MutationObserver(function() {
     if (document.body.classList.contains('quick-sell-active')) setActive('sell');
@@ -6331,5 +6421,30 @@ const EMBEDDED_CLOUD = { owner: "", repo: "", branch: "main", path: "products.js
 })();
 </script>
 
+<script>
+/* Keep focused Add/Edit fields visible above the on-screen keyboard. */
+(function keepProductFieldsVisibleOnKeyboard() {
+  const form = document.getElementById('productModal');
+  const backdrop = document.getElementById('productModalBackdrop');
+  if (!form || !backdrop) return;
+  function revealField(target) {
+    if (!target || !form.contains(target)) return;
+    window.setTimeout(() => {
+      try { target.scrollIntoView({ block:'nearest', behavior:'smooth' }); } catch(e) {}
+      const rect = target.getBoundingClientRect();
+      const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      if (rect.bottom > viewportHeight - 18) form.scrollTop += rect.bottom - viewportHeight + 36;
+      else if (rect.top < 12) form.scrollTop -= 12 - rect.top;
+    }, 260);
+  }
+  form.addEventListener('focusin', e => revealField(e.target));
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => {
+      const active = document.activeElement;
+      if (active && form.contains(active)) revealField(active);
+    });
+  }
+})();
+</script>
 </body>
 </html>
