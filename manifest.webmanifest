@@ -1,0 +1,22 @@
+{
+  "name": "Al Rehman Electronics",
+  "short_name": "ARE",
+  "description": "Local-only dealer product listing (offline-first)",
+  "start_url": "./index_pdf_product_name_selection_toolbar_v48.html",
+  "display_override": ["fullscreen", "standalone"],
+  "display": "fullscreen",
+  "background_color": "#f1f2f4",
+  "theme_color": "#4b5563",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/ashardiyan/test/efd9e9135d6395b4c43b3588307488dfd7107fba/icons/ARE.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://raw.githubusercontent.com/ashardiyan/test/efd9e9135d6395b4c43b3588307488dfd7107fba/icons/ARE.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
