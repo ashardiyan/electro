@@ -6626,5 +6626,176 @@ const EMBEDDED_CLOUD = { owner: "", repo: "", branch: "main", path: "products.js
   #khataModal #khataNewAmount { flex: 1 1 0 !important; }
 }
 </style>
+<style id="khataMobileLayoutFix">
+/* Mobile Khata layout: prevent narrow inputs, overflow and cramped ledger rows */
+#khataModalBackdrop,
+#khataDetailModalBackdrop {
+  padding: 10px !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+#khataModal,
+#khataDetailModal {
+  width: min(560px, 100%) !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  max-height: min(90dvh, 760px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+  padding: 48px 16px 18px !important;
+  gap: 0 !important;
+}
+#khataModal h3,
+#khataDetailModal h3 {
+  margin: 0 28px 14px !important;
+  line-height: 1.25 !important;
+  overflow-wrap: anywhere !important;
+}
+#khataModal #khataTotalBar {
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+}
+#khataModal #khataTotalBar span:first-child {
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+#khataModal #khataTotalAmt {
+  white-space: nowrap !important;
+  font-size: clamp(1rem, 4.2vw, 1.15rem) !important;
+}
+#khataModal > div[style*="display:flex"] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+#khataModal #khataNewName {
+  grid-column: 1 / -1 !important;
+}
+#khataModal #khataNewPhone,
+#khataModal #khataNewAmount {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#khataModal #khataAddBtn {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 44px !important;
+}
+#khataModal #khataList {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-height: 48dvh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+}
+#khataModal .khata-row {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: 12px 10px !important;
+  gap: 8px !important;
+  overflow-wrap: anywhere !important;
+}
+#khataModal .khata-row > div {
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+#khataModal .khata-row > div:last-child {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+#khataDetailModal #khataDetailPhone {
+  overflow-wrap: anywhere !important;
+}
+#khataDetailModal > div[style*="display:flex"] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#khataDetailModal #khataTxnAmount,
+#khataDetailModal #khataTxnNote {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#khataDetailModal #khataCreditBtn,
+#khataDetailModal #khataPaymentBtn,
+#khataDetailModal #khataWhatsAppBtn {
+  white-space: normal !important;
+  min-width: 0 !important;
+  min-height: 42px !important;
+  padding: 9px 8px !important;
+  line-height: 1.2 !important;
+}
+#khataDetailModal #khataTxnList {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-height: 42dvh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+}
+#khataDetailModal #khataTxnList .khata-transaction-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto 28px !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: 10px 8px !important;
+}
+#khataDetailModal #khataTxnList .khata-transaction-copy {
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+#khataDetailModal #khataTxnList .khata-transaction-amount {
+  white-space: nowrap !important;
+  font-size: .95rem !important;
+}
+#khataDetailModal #khataTxnList .history-delete-btn {
+  position: static !important;
+  transform: none !important;
+  padding: 4px !important;
+  width: 28px !important;
+  min-width: 28px !important;
+}
+#khataModal .modal-close,
+#khataDetailModal .modal-close {
+  top: 10px !important;
+  right: 10px !important;
+}
+@media (max-width: 360px) {
+  #khataModal,
+  #khataDetailModal {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  #khataDetailModal > div[style*="display:flex"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #khataDetailModal #khataCreditBtn,
+  #khataDetailModal #khataPaymentBtn,
+  #khataDetailModal #khataWhatsAppBtn {
+    grid-column: 1 / -1 !important;
+  }
+  #khataDetailModal #khataTxnList .khata-transaction-row {
+    grid-template-columns: minmax(0, 1fr) auto 24px !important;
+    gap: 5px !important;
+  }
+}
+</style>
 </body>
 </html>
