@@ -898,7 +898,51 @@
     #desktopMoreBtn { font-size:1rem; letter-spacing:1px; color:var(--text); background:#1b2430; padding:9px 12px; border:1px solid #34445a; border-radius:9px; cursor:pointer; }
     .mobile-more-menu.open { display:flex; flex-direction:column; gap:3px; }
     @media (min-width:651px) {
-      .mobile-more-menu.open { position:absolute; z-index:1100; top:76px; right:18px; bottom:auto; width:245px; }
+      .mobile-more-menu.open {
+        position:fixed;
+        z-index:1200;
+        top:82px;
+        right:clamp(18px, calc((100vw - 1180px) / 2 + 18px), 48px);
+        bottom:auto;
+        width:276px;
+        box-sizing:border-box;
+        display:flex;
+        flex-direction:column;
+        gap:5px;
+        padding:10px;
+        border-radius:15px;
+        background:linear-gradient(145deg,#505b68 0%,#343e4a 100%);
+        border:1px solid #74808d;
+        box-shadow:0 18px 42px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.09);
+        backdrop-filter:blur(16px);
+        -webkit-backdrop-filter:blur(16px);
+      }
+      .mobile-more-menu button {
+        display:flex;
+        align-items:center;
+        gap:11px;
+        width:100%;
+        min-height:45px;
+        box-sizing:border-box;
+        padding:11px 13px;
+        border:1px solid transparent;
+        border-radius:10px;
+        background:transparent;
+        color:#f7f9fc !important;
+        text-align:left;
+        font:650 .9rem Inter,system-ui,sans-serif;
+        letter-spacing:.1px;
+        cursor:pointer;
+        transition:background .16s ease,border-color .16s ease,transform .16s ease;
+      }
+      .mobile-more-menu button:hover,
+      .mobile-more-menu button:focus-visible {
+        background:rgba(255,255,255,.13);
+        border-color:rgba(255,255,255,.12);
+        color:#fff !important;
+        outline:none;
+      }
+      .mobile-more-menu button:active { background:rgba(255,255,255,.19); transform:scale(.99); }
     }
 
     /* Inventory overview */
@@ -907,6 +951,11 @@
     .summary-label { color:var(--text-muted); font-size:.76em; font-weight:600; }
     .summary-tile strong { color:var(--text); font-size:1.28em; line-height:1.1; font-weight:900; font-variant-numeric:tabular-nums; }
     .summary-alert strong { color:#fbbf24; }
+
+
+    /* Multi-select status text: maintain contrast on the charcoal toolbar */
+    #selectedCountText { color:#f4f7fb !important; }
+    #multiSelectControls > label span { color:#f4f7fb !important; }
 
     /* Mobile navigation */
     .mobile-bottom-nav { display:none; }
