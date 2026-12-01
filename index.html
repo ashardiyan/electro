@@ -8,7 +8,6 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="./manifest.webmanifest?v=2" />
   
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -1098,6 +1097,10 @@
       .print-footer { margin-top:18px; }
     }
 
+    @media (display-mode: fullscreen) {
+      html, body { min-height:100%; }
+    }
+
     body.modal-open {
       overflow: hidden !important;
       position: fixed !important;
@@ -1110,7 +1113,7 @@
 
     @media (max-width:650px){
       html, body { font-size: 15.5px; }
-      .container{padding:10px 2vw 17px 2vw;}
+      .container{padding:calc(10px + env(safe-area-inset-top, 0px)) 2vw calc(17px + env(safe-area-inset-bottom, 0px)) 2vw;}
       .card{padding:.54rem .26rem 0.7rem .47rem;}
       .app-title{font-size:1.02rem;}
       
@@ -3274,16 +3277,90 @@
     /****************************************************************
      * Service Worker & PWA (Offline Logic)
      ****************************************************************/
-    (function registerServiceWorker() {
-      // A real same-origin worker is required for reliable PWA installation and
-      // updates; browsers do not reliably accept workers created from Blob URLs.
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function() {
-          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-            .then(function(registration) { return registration.update(); })
-            .catch(function() {});
+    (function createManifestAndServiceWorker() {
+      const imgIcon = "https://raw.githubusercontent.com/ashardiyan/test/efd9e9135d6395b4c43b3588307488dfd7107fba/icons/ARE.png?v=2";
+      const manifestObj = {
+        name: "Al Rehman Electronics",
+        short_name: "ARE",
+        description: "Local-only dealer product listing (offline-first)",
+        start_url: "./index.html",
+        // Prefer immersive fullscreen on Android (hides the status bar).
+        // Fall back to standalone on browsers that do not support fullscreen.
+        display_override: ["fullscreen", "standalone"],
+        display: "fullscreen",
+        background_color: "#f1f2f4",
+        theme_color: "#4b5563",
+        icons: [{ src: imgIcon, sizes: "192x192", type: "image/png" }, { src: imgIcon, sizes: "512x512", type: "image/png" }]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+      const manifestURL = URL.createObjectURL(manifestBlob);
+      (function setManifestLink() {
+        let existing = document.querySelector('link[rel="manifest"]');
+        if (!existing) { existing = document.createElement('link'); existing.rel = 'manifest'; document.head.appendChild(existing); }
+        existing.href = manifestURL;
+      })();
+
+      const swScript = `
+        const CACHE_NAME = 'local-dealer-cache-v49';
+        const OFFLINE_URL = self.registration.scope.endsWith('/') ? self.registration.scope + 'index.html' : self.registration.scope + '/index.html';
+        const FILES_TO_CACHE = [ OFFLINE_URL, './index.html' ];
+        
+        self.addEventListener('install', function(event) { 
+            event.waitUntil(caches.open(CACHE_NAME).then(function(cache) { return cache.addAll(FILES_TO_CACHE); })); 
+            self.skipWaiting(); 
         });
-      }
+        
+        self.addEventListener('activate', function(event) { 
+            event.waitUntil(
+                caches.keys().then(function(cacheNames) {
+                    return Promise.all(
+                        cacheNames.map(function(cacheName) {
+                            if (cacheName !== CACHE_NAME) {
+                                return caches.delete(cacheName);
+                            }
+                        })
+                    );
+                }).then(() => self.clients.claim())
+            );
+        });
+        
+        // NETWORK FIRST, FALLBACK TO CACHE
+        self.addEventListener('fetch', function(event) {
+          if (event.request.method !== 'GET') return;
+          
+          // For page navigations, revalidate with the server instead of trusting
+          // the browser's HTTP cache — so a new upload to GitHub Pages shows up
+          // on the very next open, not 10 minutes later.
+          const req = (event.request.mode === 'navigate')
+            ? new Request(event.request, { cache: 'no-cache' })
+            : event.request;
+          event.respondWith(
+            fetch(req)
+              .then(function(response) {
+                // Online: Return response and update cache
+                if (!response || response.status !== 200 || response.type !== 'basic') {
+                    return response;
+                }
+                const resClone = response.clone();
+                caches.open(CACHE_NAME).then(cache => cache.put(event.request, resClone));
+                return response;
+              })
+              .catch(function() {
+                // Offline: Return cached version
+                return caches.match(event.request).then(function(response) {
+                    if (response) return response;
+                    // Fallback for navigation
+                    if (event.request.mode === 'navigate') return caches.match(OFFLINE_URL);
+                });
+              })
+          );
+        });
+      `;
+      try {
+        const swBlob = new Blob([swScript], { type: 'text/javascript' });
+        const swURL = URL.createObjectURL(swBlob);
+        if ('serviceWorker' in navigator) { window.addEventListener('load', function() { navigator.serviceWorker.register(swURL, { updateViaCache: 'none' }).then(reg => reg.update()).catch(()=>{}); }); }
+      } catch (e) {}
     })();
 
     window.addEventListener('DOMContentLoaded', function(){
