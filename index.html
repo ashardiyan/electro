@@ -6559,5 +6559,72 @@ const EMBEDDED_CLOUD = { owner: "", repo: "", branch: "main", path: "products.js
 }
 </style>
 
+<style id="khataMainModalLayoutFix">
+/* Customer Khata main screen: consistent charcoal theme and visible form hints */
+#khataModal {
+  background: #303b49 !important;
+  color: #f3f6fa !important;
+  border: 1px solid #586575 !important;
+}
+#khataModal h3,
+#khataModal #khataTotalBar,
+#khataModal #khataTotalBar span {
+  color: #f3f6fa !important;
+}
+#khataModal #khataTotalBar {
+  background: #3b4857 !important;
+  border: 1px solid #536273 !important;
+}
+#khataModal #khataTotalAmt {
+  color: #ffd28a !important;
+}
+#khataModal #khataNewName,
+#khataModal #khataNewPhone,
+#khataModal #khataNewAmount {
+  min-width: 0 !important;
+  min-height: 44px !important;
+  padding: 10px 12px !important;
+  box-sizing: border-box !important;
+  background: #202a36 !important;
+  color: #f8fafc !important;
+  border: 1px solid #647386 !important;
+  border-radius: 9px !important;
+  font-size: 14px !important;
+  opacity: 1 !important;
+}
+#khataModal #khataNewName::placeholder,
+#khataModal #khataNewPhone::placeholder,
+#khataModal #khataNewAmount::placeholder {
+  color: #c4ced9 !important;
+  -webkit-text-fill-color: #c4ced9 !important;
+  opacity: 1 !important;
+}
+#khataModal #khataNewName:focus,
+#khataModal #khataNewPhone:focus,
+#khataModal #khataNewAmount:focus {
+  border-color: #a8b8ca !important;
+  outline: 2px solid rgba(168,184,202,.2) !important;
+}
+#khataModal #khataAddBtn {
+  min-height: 44px !important;
+  color: #ffe3a3 !important;
+  background: #263241 !important;
+  border: 1px solid #657487 !important;
+}
+#khataModal .modal-close {
+  color: #ffb1b8 !important;
+}
+#khataModal #khataError {
+  color: #ffb1b8 !important;
+}
+@media (max-width: 420px) {
+  #khataModal > div[style*="display:flex"] {
+    column-gap: 8px !important;
+  }
+  #khataModal #khataNewName { flex: 1.2 1 120px !important; }
+  #khataModal #khataNewPhone { flex: 1 1 105px !important; }
+  #khataModal #khataNewAmount { flex: 1 1 0 !important; }
+}
+</style>
 </body>
 </html>
