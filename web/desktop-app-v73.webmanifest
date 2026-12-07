@@ -1,0 +1,26 @@
+{
+  "id": "./desktop.html",
+  "name": "Al Rehman Electronics",
+  "short_name": "Al Rehman",
+  "description": "Al Rehman Electronics desktop inventory and point-of-sale app",
+  "start_url": "./desktop.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dfe2e5",
+  "theme_color": "#dfe2e5",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./are-launcher-v73-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./are-launcher-v73-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
