@@ -12,9 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
   
-  <link rel="icon" type="image/png" sizes="192x192" href="../icons/are-192.png">
-  <link rel="apple-touch-icon" sizes="192x192" href="../icons/are-192.png">
-  <link rel="manifest" href="./manifest.webmanifest?v=68">
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/are-original-v71-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="../icons/are-original-v71-192.png">
+  <link rel="manifest" href="./manifest.webmanifest?v=71">
 
 <style id="appStyles">
 
@@ -4329,7 +4329,7 @@ body.are-desktop-web .are-scroll-top:focus-visible { outline: 3px solid #718b9b;
       if ('serviceWorker' in navigator && window.isSecureContext) {
         window.addEventListener('load', function() {
           const workerUrl = new URL('../sw.js', window.location.href);
-          workerUrl.searchParams.set('v', '66');
+          workerUrl.searchParams.set('v', 'v71');
           const appScope = new URL('../', window.location.href).pathname;
           navigator.serviceWorker.register(workerUrl.href, {
             scope: appScope,
@@ -7714,7 +7714,7 @@ async function saveProductsToDB(productsArray) {
     let productsToShareQueue = [];
 
     // Direct image URL (not GitHub's HTML /blob viewer page). Pin to the supplied commit.
-    const PDF_SHOP_LOGO = '../icons/are-512.png';
+    const PDF_SHOP_LOGO = '../icons/are-original-v71-512.png';
     const PDF_SHOP_NAME = 'Al Rehman Electronics';
     const PDF_SHOP_ADDRESS = 'Sadar Market, Main Multan Road, Lodhran';
     const PDF_SHOP_PHONE = '0300-3685270';
