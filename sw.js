@@ -1,13 +1,15 @@
-/* Al Rehman Electronics PWA service worker v75.
+/* Al Rehman Electronics PWA service worker v76.
    Keep beside root index.html. Both / and /web/ use this root-scoped worker. */
 'use strict';
-const VERSION='v75';
+const VERSION='v76';
 const PREFIX='are-electronics-pwa-';
 const SHELL_CACHE=PREFIX+'shell-'+VERSION;
 const RUNTIME_CACHE=PREFIX+'runtime-'+VERSION;
 const APP_SHELL_URL=new URL('./index.html',self.registration.scope).href;
 const DESKTOP_SHELL_URL=new URL('./web/desktop.html',self.registration.scope).href;
 const DESKTOP_PATH=new URL('./web/',self.registration.scope).pathname;
+const ICON_192_URL=new URL('./icons/are-192.png',self.registration.scope).href;
+const ICON_512_URL=new URL('./icons/are-512.png',self.registration.scope).href;
 const MAX_RUNTIME_ENTRIES=120;
 
 function isDesktopPath(pathname) {
@@ -35,7 +37,7 @@ async function saveCache(cache,request,response) {
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(SHELL_CACHE);
-    for(const url of [APP_SHELL_URL,DESKTOP_SHELL_URL]) {
+    for(const url of [APP_SHELL_URL,DESKTOP_SHELL_URL,ICON_192_URL,ICON_512_URL]) {
       const response=await fetch(new Request(url,{cache:'reload'}));
       if(!response || !response.ok) throw new Error('Could not cache app shell: '+url);
       await cache.put(url,response.clone());
@@ -72,6 +74,26 @@ self.addEventListener('fetch',event=>{
         const cache=await caches.open(SHELL_CACHE);
         return (await cache.match(req)) || (await cache.match(shellUrl)) ||
           new Response('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline</title><body style="font:16px system-ui;padding:24px;background:#101820;color:#fff"><h2>Al Rehman Electronics</h2><p>Open this view online once so it can be made available offline.</p></body>',{status:503,headers:{'Content-Type':'text/html;charset=utf-8'}});
+      }
+    })());
+    return;
+  }
+
+  const isBrandIcon=url.pathname.endsWith('/icons/are-192.png') ||
+    url.pathname.endsWith('/icons/are-512.png');
+  if(isBrandIcon) {
+    event.respondWith((async()=>{
+      try {
+        const response=await fetch(new Request(req,{cache:'reload'}));
+        if(response && response.ok && (response.type==='basic'||response.type==='cors')) {
+          const cache=await caches.open(SHELL_CACHE);
+          await cache.put(url.href,response.clone());
+          return response;
+        }
+        const cached=await caches.match(req);
+        return cached || response || new Response('',{status:504});
+      } catch(_) {
+        return (await caches.match(req)) || new Response('',{status:504,statusText:'Brand icon unavailable'});
       }
     })());
     return;
