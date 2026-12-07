@@ -1,7 +1,7 @@
-/* Al Rehman Electronics PWA service worker v71.
+/* Al Rehman Electronics PWA service worker v72.
    Keep beside root index.html. Both / and /web/ use this root-scoped worker. */
 'use strict';
-const VERSION='v71';
+const VERSION='v72';
 const PREFIX='are-electronics-pwa-';
 const SHELL_CACHE=PREFIX+'shell-'+VERSION;
 const RUNTIME_CACHE=PREFIX+'runtime-'+VERSION;
