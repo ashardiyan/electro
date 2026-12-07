@@ -1,0 +1,25 @@
+{
+  "id": "../web/desktop.html",
+  "name": "Al Rehman Electronics \u2014 Desktop",
+  "short_name": "ARE Desktop",
+  "description": "Al Rehman Electronics desktop inventory and point-of-sale app",
+  "start_url": "./desktop.html",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#dfe2e5",
+  "theme_color": "#dfe2e5",
+  "icons": [
+    {
+      "src": "../icons/are-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/are-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

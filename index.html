@@ -2,7 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <script>
+/* ARE_DESKTOP_AUTO_REDIRECT */
+(function () {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const path = window.location.pathname.replace(/\/+$/, '');
+    const alreadyInWeb = /(?:^|\/)web(?:\/index\.html)?$/.test(path);
+    const desktopPointer = window.matchMedia('(pointer: fine)').matches;
+    const wideScreen = window.innerWidth >= 1024;
+    if (!alreadyInWeb && params.get('view') !== 'mobile' && desktopPointer && wideScreen) {
+      const target = new URL('./web/desktop.html', window.location.href);
+      target.search = window.location.search;
+      target.hash = window.location.hash;
+      window.location.replace(target.href);
+    }
+  } catch (_) {}
+})();
+</script>
   <title>Al Rehman Electronics</title>
   <meta name="theme-color" content="#101820" />
   <meta name="mobile-web-app-capable" content="yes">
@@ -12,8 +30,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
   
-  <link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/ashardiyan/test/efd9e9135d6395b4c43b3588307488dfd7107fba/icons/ARE.png?v=2">
-  <link rel="apple-touch-icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/ashardiyan/test/efd9e9135d6395b4c43b3588307488dfd7107fba/icons/ARE.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/are-192.png">
+  <link rel="apple-touch-icon" type="image/png" sizes="192x192" href="./icons/are-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
 
 <style id="appStyles">
 
@@ -490,6 +509,53 @@
         cursor: zoom-in;
     }
     .prod-photo-thumb { width:100%; height:100%; border-radius:8px; object-fit:cover; background:#232b36; display:block; } /* fixed box: no jump when the photo finishes loading */
+    /* Shared embedded category icons — all artwork lives in this HTML file. */
+    .are-product-fallback-icon { width:34px; height:34px; display:block; flex:0 0 auto; }
+    .detail-product-icon-placeholder {
+      width:190px;
+      height:190px;
+      max-width:100%;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#21293f;
+      border-radius:20px;
+    }
+    .detail-product-fallback-icon {
+      width:96px;
+      height:96px;
+      display:block;
+    }
+
+    /* Category picker tiles use a clear, consistent icon-over-label layout. */
+    .category-menu-icon {
+      width:34px;
+      height:34px;
+      display:block;
+      margin:0 auto 5px;
+      flex:0 0 auto;
+    }
+    .category-chip-icon { width:20px; height:20px; display:inline-block; vertical-align:middle; flex:0 0 auto; }
+    .active-category-icon { width:23px; height:23px; display:inline-block; vertical-align:middle; flex:0 0 auto; }
+    .category-item-btn {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:3px;
+      min-height:76px;
+      padding:8px 6px;
+      line-height:1.15;
+      overflow-wrap:anywhere;
+      text-align:center;
+    }
+    .category-item-btn > span {
+      display:block;
+      max-width:100%;
+      text-align:center;
+    }
+
     
     .prod-name { font-weight:700; font-size:1.15em; color:var(--text); letter-spacing:-0.5px; margin-bottom:1.5px; }
     .prod-details { color:var(--gray); font-size:.97em; margin-top:2px; margin-bottom:2px; }
@@ -1933,6 +1999,32 @@
   color: #ffffff !important;
 }
 
+/* Final category tile presentation: larger, brighter icons above centered labels. */
+#categoryModal .category-item-btn {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:4px !important;
+  min-height:78px !important;
+  padding:8px 6px !important;
+  line-height:1.15 !important;
+  text-align:center !important;
+}
+#categoryModal .category-item-btn .category-menu-icon {
+  display:block !important;
+  width:34px !important;
+  height:34px !important;
+  margin:0 auto 3px !important;
+  flex:0 0 34px !important;
+}
+#categoryModal .category-item-btn > span {
+  display:block !important;
+  width:100%;
+  text-align:center !important;
+  white-space:normal;
+}
+
 /* Apply the muted label color only after the general light-text rules above. */
 #quickSellModal .error,
 #settingsModal .error,
@@ -2557,6 +2649,94 @@
 <body>
   <div id="printableArea"></div>
 
+  <!-- Embedded category icon library: 20 inline SVG symbols; no runtime downloads. -->
+<svg id="areCategoryIconSprite" xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="0" height="0" viewBox="0 0 64 64"
+     style="position:absolute;width:0;height:0;overflow:hidden"
+     aria-hidden="true" focusable="false">
+  <symbol id="icon-all-categories" viewBox="0 0 64 64">
+    <title>All Categories</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="20" height="20" rx="4"/><rect x="36" y="8" width="20" height="20" rx="4"/><rect x="8" y="36" width="20" height="20" rx="4"/><rect x="36" y="36" width="20" height="20" rx="4"/><path stroke="#55D8F2" d="M18 14v8M14 18h8M46 14v8M42 18h8"/></g>
+  </symbol>
+  <symbol id="icon-ac" viewBox="0 0 64 64">
+    <title>AC</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="13" width="50" height="23" rx="6"/><path d="M14 20h36M18 27h28"/><path stroke="#55D8F2" d="M18 37l-3 8M31 37v10M44 37l3 8"/></g>
+  </symbol>
+  <symbol id="icon-air-fryer" viewBox="0 0 64 64">
+    <title>Air fryer</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14h30l-3 37H20zM17 20h30M24 10h16"/><path stroke="#55D8F2" d="M23 29h18M25 35h14"/><path d="M25 51v5M39 51v5"/></g>
+  </symbol>
+  <symbol id="icon-chopper" viewBox="0 0 64 64">
+    <title>Chopper</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 27h38l-4 24H17zM17 27c0-9 7-15 15-15s15 6 15 15"/><path stroke="#55D8F2" d="M32 16v20M25 27h14M27 21l10 12M37 21L27 33"/><path d="M22 51v5M42 51v5"/></g>
+  </symbol>
+  <symbol id="icon-dryer" viewBox="0 0 64 64">
+    <title>Dryer</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="6" width="40" height="52" rx="6"/><path d="M12 19h40"/><circle cx="32" cy="38" r="13"/><path stroke="#55D8F2" d="M24 38c3-7 13-7 16 0M27 44c3 3 7 3 10 0"/></g>
+  </symbol>
+  <symbol id="icon-fan" viewBox="0 0 64 64">
+    <title>Fan</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="26" r="5"/><path d="M32 31v21M24 56h16"/><path stroke="#55D8F2" d="M30 21c-4-10 0-16 6-14 6 2 1 11-2 16M37 26c10-3 15 2 11 7-4 5-11 0-16-3M28 30c-7 8-14 8-15 2-1-6 8-8 14-8"/></g>
+  </symbol>
+  <symbol id="icon-geezer" viewBox="0 0 64 64">
+    <title>Geezer</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="7" width="30" height="48" rx="8"/><path d="M23 14h18M23 46h18"/><path stroke="#55D8F2" d="M32 20c-5 7-7 10-7 14a7 7 0 0 0 14 0c0-4-2-7-7-14z"/><path d="M25 55v4M39 55v4"/></g>
+  </symbol>
+  <symbol id="icon-heater" viewBox="0 0 64 64">
+    <title>Heater</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="13" width="46" height="39" rx="6"/><path d="M16 20h32M16 44h32"/><path stroke="#55D8F2" d="M20 39c-5-6 4-7 0-14M32 39c-5-6 4-7 0-14M44 39c-5-6 4-7 0-14"/><path d="M18 52v5M46 52v5"/></g>
+  </symbol>
+  <symbol id="icon-iron" viewBox="0 0 64 64">
+    <title>Iron</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 43h48l-5-15c-2-7-9-12-18-12H27c-8 0-13 6-15 14z"/><path stroke="#55D8F2" d="M22 28h23"/><path d="M13 43v7h38v-7M29 11h8"/></g>
+  </symbol>
+  <symbol id="icon-juicer" viewBox="0 0 64 64">
+    <title>Juicer</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7h22l-3 15H24zM24 22h16l5 7H19z"/><rect x="17" y="29" width="30" height="26" rx="5"/><path stroke="#55D8F2" d="M24 39h16M32 33v12"/><path d="M24 55v4M40 55v4"/></g>
+  </symbol>
+  <symbol id="icon-kettle" viewBox="0 0 64 64">
+    <title>Kettle</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 24h28l-3 29H21zM18 30c-9-1-11 16 2 18M46 30c9-1 11 16-2 18"/><path stroke="#55D8F2" d="M24 17c0-5 4-5 4-10M33 17c0-5 4-5 4-10M42 17c0-5 4-5 4-10"/></g>
+  </symbol>
+  <symbol id="icon-led" viewBox="0 0 64 64">
+    <title>LED</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 37c0-7-7-10-7-19a17 17 0 0 1 34 0c0 9-7 12-7 19zM24 37h16v8H24zM26 49h12M28 54h8"/><path stroke="#55D8F2" d="M32 10v11M25 17h14"/><path d="M8 18h5M51 18h5M14 7l4 4M46 11l4-4"/></g>
+  </symbol>
+  <symbol id="icon-led-tv" viewBox="0 0 64 64">
+    <title>LED TV</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="12" width="50" height="35" rx="5"/><path stroke="#55D8F2" d="M14 19h36v21H14z"/><path d="M22 55h20M28 47l-3 8M36 47l3 8"/></g>
+  </symbol>
+  <symbol id="icon-mandhani" viewBox="0 0 64 64">
+    <title>Mandhani</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 24h28l-3 31H21zM24 18h16M32 18V8M26 8h12"/><path stroke="#55D8F2" d="M32 8v34M25 34h14M27 28l10 12M37 28L27 40"/><path d="M23 55v4M41 55v4"/></g>
+  </symbol>
+  <symbol id="icon-microwave-oven" viewBox="0 0 64 64">
+    <title>Microwave Oven</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="52" height="36" rx="6"/><rect stroke="#55D8F2" x="12" y="20" width="30" height="24" rx="3"/><path d="M47 22h5M47 29h5M47 36h5M47 43h5"/></g>
+  </symbol>
+  <symbol id="icon-refrigerator" viewBox="0 0 64 64">
+    <title>Refrigerator</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="6" width="34" height="52" rx="5"/><path d="M15 29h34"/><path stroke="#55D8F2" d="M41 15v9M41 36v13"/><path d="M20 12v10M20 35v14"/></g>
+  </symbol>
+  <symbol id="icon-sandwich-maker" viewBox="0 0 64 64">
+    <title>Sandwich Maker</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 25l19-13 19 13-19 13zM13 25v17l19 11 19-11V25"/><path stroke="#55D8F2" d="M22 26l10-7 10 7-10 7z"/><path d="M20 46l-4 6M44 46l4 6"/></g>
+  </symbol>
+  <symbol id="icon-stove" viewBox="0 0 64 64">
+    <title>Stove</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="13" width="50" height="43" rx="6"/><circle cx="20" cy="25" r="7"/><circle cx="44" cy="25" r="7"/><circle cx="20" cy="45" r="7"/><circle cx="44" cy="45" r="7"/><path stroke="#55D8F2" d="M20 20v10M15 25h10M44 20v10M39 25h10"/></g>
+  </symbol>
+  <symbol id="icon-washing-machine" viewBox="0 0 64 64">
+    <title>Washing Machine</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="6" width="40" height="52" rx="6"/><path d="M12 19h40"/><circle cx="32" cy="38" r="13"/><circle stroke="#55D8F2" cx="32" cy="38" r="8"/></g>
+  </symbol>
+  <symbol id="icon-water-dispenser" viewBox="0 0 64 64">
+    <title>Water dispenser</title>
+    <g fill="none" stroke="#F1F6FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7h20l-2 13H24zM24 20h16v7H24z"/><rect x="16" y="27" width="32" height="30" rx="5"/><path stroke="#55D8F2" d="M32 33v10M28 39h8"/><path d="M23 49h18M24 57v3M40 57v3"/></g>
+  </symbol>
+</svg>
+
   <div id="imageViewerOverlay">
       <button id="imageViewerClose">✖</button>
       <div id="imageViewerSlider"></div>
@@ -2617,7 +2797,7 @@
         <button type="button" id="forgotBtn" style="display:none; background:transparent; border:1px solid #253048; color:var(--text); padding:9px 12px; border-radius:8px; cursor:pointer;">Forgot</button>
       </div>
 
-      <small style="display:block;margin-top:12px;color:var(--text-muted);" id="loginFootNote">Security is optional — you can skip it and enable a PIN or fingerprint later from Settings. PIN is hashed before saving.</small>
+      <small style="display:block;margin-top:12px;color:var(--text-muted);" id="loginFootNote">Security is optional — you can skip it and enable a PIN or fingerprint later from Settings. PIN is protected with PBKDF2-SHA-256 before saving.</small>
     </form>
   </div>
 
@@ -2696,7 +2876,7 @@
               <small>Filter products</small>
             </div>
             <div id="quickCategoryChips" class="quick-category-chips" role="group" aria-label="Product categories">
-              <button type="button" class="category-chip active" data-cat="">📦 All</button>
+              <button type="button" class="category-chip active" data-cat=""><svg class="category-chip-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-all-categories" xlink:href="#icon-all-categories"></use></svg> All</button>
             </div>
           </div>
           <div id="activeCategoryDisplay"></div>
@@ -3293,91 +3473,25 @@
     /****************************************************************
      * Service Worker & PWA (Offline Logic)
      ****************************************************************/
-    (function createManifestAndServiceWorker() {
-      const imgIcon = "https://raw.githubusercontent.com/ashardiyan/test/efd9e9135d6395b4c43b3588307488dfd7107fba/icons/ARE.png?v=2";
-      const manifestObj = {
-        name: "Al Rehman Electronics",
-        short_name: "ARE",
-        description: "Local-only dealer product listing (offline-first)",
-        start_url: "./index.html",
-        // Keep Android system bars visible to avoid immersive hide/reveal
-        // transitions when the user opens the notification shade.
-        display_override: ["standalone"],
-        display: "standalone",
-        background_color: "#101820",
-        theme_color: "#101820",
-        icons: [{ src: imgIcon, sizes: "192x192", type: "image/png" }, { src: imgIcon, sizes: "512x512", type: "image/png" }]
-      };
-      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
-      const manifestURL = URL.createObjectURL(manifestBlob);
-      (function setManifestLink() {
-        let existing = document.querySelector('link[rel="manifest"]');
-        if (!existing) { existing = document.createElement('link'); existing.rel = 'manifest'; document.head.appendChild(existing); }
-        existing.href = manifestURL;
-      })();
-
-      const swScript = `
-        const CACHE_NAME = 'local-dealer-cache-v52';
-        const OFFLINE_URL = self.registration.scope.endsWith('/') ? self.registration.scope + 'index.html' : self.registration.scope + '/index.html';
-        const FILES_TO_CACHE = [ OFFLINE_URL, './index.html' ];
-        
-        self.addEventListener('install', function(event) { 
-            event.waitUntil(caches.open(CACHE_NAME).then(function(cache) { return cache.addAll(FILES_TO_CACHE); })); 
-            self.skipWaiting(); 
-        });
-        
-        self.addEventListener('activate', function(event) { 
-            event.waitUntil(
-                caches.keys().then(function(cacheNames) {
-                    return Promise.all(
-                        cacheNames.map(function(cacheName) {
-                            if (cacheName !== CACHE_NAME) {
-                                return caches.delete(cacheName);
-                            }
-                        })
-                    );
-                }).then(() => self.clients.claim())
-            );
-        });
-        
-        // NETWORK FIRST, FALLBACK TO CACHE
-        self.addEventListener('fetch', function(event) {
-          if (event.request.method !== 'GET') return;
-          
-          // For page navigations, revalidate with the server instead of trusting
-          // the browser's HTTP cache — so a new upload to GitHub Pages shows up
-          // on the very next open, not 10 minutes later.
-          const req = (event.request.mode === 'navigate')
-            ? new Request(event.request, { cache: 'no-cache' })
-            : event.request;
-          event.respondWith(
-            fetch(req)
-              .then(function(response) {
-                // Online: Return response and update cache
-                if (!response || response.status !== 200 || response.type !== 'basic') {
-                    return response;
-                }
-                const resClone = response.clone();
-                caches.open(CACHE_NAME).then(cache => cache.put(event.request, resClone));
-                return response;
-              })
-              .catch(function() {
-                // Offline: Return cached version
-                return caches.match(event.request).then(function(response) {
-                    if (response) return response;
-                    // Fallback for navigation
-                    if (event.request.mode === 'navigate') return caches.match(OFFLINE_URL);
-                });
-              })
-          );
-        });
-      `;
-      try {
-        const swBlob = new Blob([swScript], { type: 'text/javascript' });
-        const swURL = URL.createObjectURL(swBlob);
-        if ('serviceWorker' in navigator) { window.addEventListener('load', function() { navigator.serviceWorker.register(swURL, { updateViaCache: 'none' }).then(reg => reg.update()).catch(()=>{}); }); }
-      } catch (e) {}
+    (function registerRootServiceWorker() {
+      if ('serviceWorker' in navigator && window.isSecureContext) {
+        window.addEventListener('load', function() {
+          const workerUrl = new URL('./sw.js', window.location.href);
+          workerUrl.searchParams.set('v', 'v67');
+          const appScope = new URL('./', window.location.href).pathname;
+          navigator.serviceWorker.register(workerUrl.href, {
+            scope: appScope,
+            updateViaCache: 'none'
+          }).then(function(registration) {
+            registration.update().catch(function() {});
+          }).catch(function(error) {
+            console.error('Offline support could not be enabled:', error);
+          });
+        }, { once: true });
+      }
     })();
+
+
 
     window.addEventListener('DOMContentLoaded', function(){
       setTimeout(function() { document.querySelectorAll(".card").forEach((el,i)=> { el.classList.add('show'); }); }, 100);
@@ -3571,23 +3685,48 @@
       else setupGlobalScrollLock();
     })();
 
-    async function hashPIN(pin) {
-      let salt = window.localStorage.getItem('dealer-app-salt');
-      if (!salt) { const arr = new Uint8Array(16); window.crypto.getRandomValues(arr); salt = Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join(''); window.localStorage.setItem('dealer-app-salt', salt); }
-      const encoder = new TextEncoder();
-      try {
-        const baseKey = await window.crypto.subtle.importKey('raw', encoder.encode(pin), 'PBKDF2', false, ['deriveBits']);
-        const rawBits = await window.crypto.subtle.deriveBits({ name: "PBKDF2", salt: encoder.encode(salt), iterations: 3000, hash: "SHA-256" }, baseKey, 256);
-        const hashArr = new Uint8Array(rawBits);
-        return Array.from(hashArr).map(b => b.toString(16).padStart(2,'0')).join('');
-      } catch (e) {
-        // FIX (security): the old fallback returned `pin + salt` — the PIN was
-        // stored essentially in PLAINTEXT in localStorage on any browser without
-        // SubtleCrypto (e.g. file:// or non-HTTPS). Use an iterated pure-JS hash
-        // instead. Not PBKDF2-grade, but no longer readable at a glance.
-        return jsFallbackHash(pin, salt);
-      }
+    const PIN_HASH_ITERATIONS = 310000;
+    const PIN_HASH_VERSION = 'pbkdf2-sha256-v2';
+
+    function bytesToHex(bytes) {
+      return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
     }
+
+    function getOrCreatePINSalt() {
+      let salt = window.localStorage.getItem('dealer-app-salt');
+      if (!salt) {
+        const bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        salt = bytesToHex(bytes);
+        window.localStorage.setItem('dealer-app-salt', salt);
+      }
+      return salt;
+    }
+
+    async function derivePINHash(pin, saltHex, iterations) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('Secure PIN hashing requires HTTPS and Web Crypto support.');
+      }
+      const saltBytes = Uint8Array.from(saltHex.match(/.{2}/g) || [], h => parseInt(h, 16));
+      if (saltBytes.length !== 16) throw new Error('Invalid PIN salt.');
+      const key = await window.crypto.subtle.importKey(
+        'raw', new TextEncoder().encode(String(pin)), 'PBKDF2', false, ['deriveBits']
+      );
+      const bits = await window.crypto.subtle.deriveBits(
+        { name: 'PBKDF2', salt: saltBytes, iterations, hash: 'SHA-256' },
+        key, 256
+      );
+      return bytesToHex(new Uint8Array(bits));
+    }
+
+    async function hashPIN(pin) {
+      const salt = getOrCreatePINSalt();
+      const digest = await derivePINHash(pin, salt, PIN_HASH_ITERATIONS);
+      return `${PIN_HASH_VERSION}$${PIN_HASH_ITERATIONS}$${salt}$${digest}`;
+    }
+
+    // Legacy helper retained only to migrate hashes created by the older build.
+    // It is never used to create a new PIN hash.
     function jsFallbackHash(pin, salt) {
       let h1 = 0x811c9dc5 | 0, h2 = 0x01000193 | 0;
       const s = salt + ':' + pin;
@@ -3601,19 +3740,88 @@
       }
       return 'jsf1:' + (h1 >>> 0).toString(16).padStart(8,'0') + (h2 >>> 0).toString(16).padStart(8,'0');
     }
-    // Verify a PIN against the stored hash. Accepts (and silently upgrades)
-    // hashes created by the old plaintext-ish fallback so nobody gets locked out.
+
     async function verifyPIN(pin) {
       const stored = window.localStorage.getItem('dealer-hash');
       if (!stored) return false;
-      const fresh = await hashPIN(pin);
-      if (stored === fresh) return true;
-      const salt = window.localStorage.getItem('dealer-app-salt') || '';
-      if (stored === pin + salt || stored === jsFallbackHash(pin, salt)) {
-        try { window.localStorage.setItem('dealer-hash', fresh); } catch(e){}
+
+      // Current format: algorithm + iteration count + salt + digest.
+      if (stored.startsWith(PIN_HASH_VERSION + '$')) {
+        const parts = stored.split('$');
+        if (parts.length !== 4) return false;
+        const iterations = Number(parts[1]);
+        if (!Number.isInteger(iterations) || iterations < 100000 || iterations > 2000000) return false;
+        const digest = await derivePINHash(pin, parts[2], iterations);
+        return digest === parts[3];
+      }
+
+      // Upgrade previous PBKDF2-SHA256/3,000-round hashes after successful login.
+      const legacySalt = window.localStorage.getItem('dealer-app-salt') || '';
+      if (/^[a-f0-9]{64}$/i.test(stored) && legacySalt) {
+        const legacyDigest = await derivePINHash(pin, legacySalt, 3000);
+        if (legacyDigest === stored) {
+          window.localStorage.setItem('dealer-hash', await hashPIN(pin));
+          return true;
+        }
+      }
+
+      // One-time migration for old insecure formats. The old formats are never
+      // written again; successful verification immediately replaces them.
+      if (legacySalt && (stored === pin + legacySalt || stored === jsFallbackHash(pin, legacySalt))) {
+        window.localStorage.setItem('dealer-hash', await hashPIN(pin));
         return true;
       }
       return false;
+    }
+
+    const PIN_MAX_ATTEMPTS = 5;
+    const PIN_LOCK_BASE_MS = 30000;
+    const PIN_LOCK_MAX_MS = 15 * 60 * 1000;
+
+    function readPINAttemptState() {
+      try {
+        const state = JSON.parse(localStorage.getItem('dealer-pin-attempts') || '{}');
+        return {
+          failures: Math.max(0, Number(state.failures) || 0),
+          lockedUntil: Math.max(0, Number(state.lockedUntil) || 0),
+          lockLevel: Math.max(0, Number(state.lockLevel) || 0)
+        };
+      } catch (_) {
+        return { failures: 0, lockedUntil: 0, lockLevel: 0 };
+      }
+    }
+
+    function writePINAttemptState(state) {
+      try { localStorage.setItem('dealer-pin-attempts', JSON.stringify(state)); } catch (_) {}
+    }
+
+    function getPINLockRemaining() {
+      const state = readPINAttemptState();
+      return Math.max(0, state.lockedUntil - Date.now());
+    }
+
+    function recordFailedPINAttempt() {
+      const state = readPINAttemptState();
+      state.failures += 1;
+      if (state.failures >= PIN_MAX_ATTEMPTS) {
+        state.lockLevel += 1;
+        const duration = Math.min(PIN_LOCK_BASE_MS * Math.pow(2, state.lockLevel - 1), PIN_LOCK_MAX_MS);
+        state.lockedUntil = Date.now() + duration;
+        state.failures = 0;
+      }
+      writePINAttemptState(state);
+      return getPINLockRemaining();
+    }
+
+    function clearPINAttemptState() {
+      try { localStorage.removeItem('dealer-pin-attempts'); } catch (_) {}
+    }
+
+    function formatPINLockRemaining(ms) {
+      const seconds = Math.max(1, Math.ceil(ms / 1000));
+      return seconds >= 60
+        ? `${Math.ceil(seconds / 60)} minute(s)`
+        : `${seconds} second(s)`;
     }
     function getHasPIN() { return !!window.localStorage.getItem('dealer-hash'); }
     
@@ -3735,11 +3943,11 @@
       if (hasPIN) {
         loginBtn.textContent = "Unlock"; pinLabel.textContent = "Enter your PIN / Password:"; loginPIN.placeholder = "Enter PIN or password"; loginPIN.autocomplete = "current-password";
         if (skipBtn) skipBtn.style.display = 'none';
-        if (footNote) footNote.textContent = "All data is stored locally in your browser. PIN is hashed before saving.";
+        if (footNote) footNote.textContent = "All data is stored locally in your browser. PIN is protected with PBKDF2-SHA-256 before saving.";
       } else {
         loginBtn.textContent = "Set PIN (optional)"; pinLabel.textContent = "Create a PIN / Password (optional):"; loginPIN.placeholder = "Set PIN or password"; loginPIN.autocomplete = "new-password"; loginPIN.required = false;
         if (skipBtn) skipBtn.style.display = 'block';
-        if (footNote) footNote.textContent = "Security is optional — you can skip it and enable a PIN or fingerprint later from Settings. PIN is hashed before saving.";
+        if (footNote) footNote.textContent = "Security is optional — you can skip it and enable a PIN or fingerprint later from Settings. PIN is protected with PBKDF2-SHA-256 before saving.";
       }
       loginError.textContent = ''; loginError.style.color = ''; checkBiometricButtonVisibility();
     }
@@ -3752,6 +3960,12 @@
 
     loginForm.onsubmit = async function(e) {
       e.preventDefault(); loginError.textContent = ''; loginError.style.color = '';
+      const lockRemaining = getPINLockRemaining();
+      if (lockRemaining > 0) {
+        loginError.style.color = 'var(--danger)';
+        loginError.textContent = `Too many incorrect attempts. Try again in ${formatPINLockRemaining(lockRemaining)}.`;
+        return;
+      }
       const pinVal = (loginPIN.value || '').trim();
       const hasPIN = getHasPIN();
       if (!pinVal || pinVal.length < 4) { loginError.style.color = 'var(--danger)'; loginError.textContent = hasPIN ? "Enter your PIN/Password." : "PIN/password must be at least 4 characters."; return; }
@@ -3766,9 +3980,17 @@
         }
         const userOk = await verifyPIN(pinVal);
         if (userOk) {
+          clearPINAttemptState();
           if (keepLoggedInToggle.checked) { setKeepSessionActive(Date.now() + KEEP_LOGGED_TIMEOUT_MS); startSessionTimeoutMonitor(); } else { clearKeepSession(); stopSessionTimeoutMonitor(); }
           showDealerApp(); loginBtn.disabled = false; loginError.textContent = ''; loginError.style.color = ''; justSetPIN = false;
-        } else { loginBtn.disabled = false; loginError.style.color='var(--danger)'; loginError.textContent = 'Incorrect PIN / Password.'; }
+        } else {
+          const remaining = recordFailedPINAttempt();
+          loginBtn.disabled = false;
+          loginError.style.color = 'var(--danger)';
+          loginError.textContent = remaining > 0
+            ? `Incorrect PIN. Too many attempts; try again in ${formatPINLockRemaining(remaining)}.`
+            : `Incorrect PIN / Password. ${Math.max(0, PIN_MAX_ATTEMPTS - readPINAttemptState().failures)} attempt(s) remaining.`;
+        }
       } catch (ex) { loginBtn.disabled = false; loginError.style.color='var(--danger)'; loginError.textContent = 'An error occurred. Try again.'; }
     };
 
@@ -4643,7 +4865,9 @@ async function saveProductsToDB(productsArray) {
       }
 
       const imgSrc = getPhotoSrc(firstPhoto);
-      let imgHTML = imgSrc ? `<img src="${imgSrc}" class="prod-photo-thumb" alt="Product Photo" loading="lazy">` : `<span>📦</span>`;
+      let imgHTML = imgSrc
+        ? `<img src="${imgSrc}" class="prod-photo-thumb" alt="Product Photo" loading="lazy">`
+        : categoryIconMarkup(product.category || product.name, 'are-product-fallback-icon');
       
       const nameSafe = escapeHTML(product.name || "Unnamed");
       const qtyNum = Number(product.qty) || 0;
@@ -5188,7 +5412,7 @@ async function saveProductsToDB(productsArray) {
           });
           galleryHtml += `</div>`;
       } else {
-          galleryHtml = `<div class="prod-detail-photo" style="font-size:60px;padding:22px 0 12px 0;text-align:center;">📦</div>`;
+          galleryHtml = `<div class="detail-product-icon-placeholder">${categoryIconMarkup(product.category || product.name, 'detail-product-fallback-icon')}</div>`;
       }
       
       const mrpNum = Number(product.mrp) || 0;
@@ -5777,23 +6001,42 @@ async function saveProductsToDB(productsArray) {
         selectCategory(chip.getAttribute('data-cat') || null);
       });
     }
-    // Pick a fitting emoji for a category name so the grid is scannable at a glance
-    function categoryEmoji(name) {
-        const n = (name || '').toLowerCase();
+    // Match category names to pre-generated SVG symbols embedded in this HTML.
+    // This selects a static symbol; it never generates or downloads an icon.
+    function categoryIconId(name) {
+        const n = String(name || '').toLowerCase().trim();
         const rules = [
-            [/mobile|phone|smart/, '📱'], [/tv|television|led(?!.*(bulb|light))|lcd|screen|display/, '📺'],
-            [/charg|cable|wire|cord|usb|adapter|adaptor/, '🔌'], [/fan|cooler/, '🌀'],
-            [/speaker|sound|audio|woofer/, '🔊'], [/headphone|earphone|earbud|handsfree|airpod/, '🎧'],
-            [/light|bulb|lamp|tube/, '💡'], [/battery|cell|power ?bank/, '🔋'],
-            [/watch|clock/, '⌚'], [/laptop|computer|pc/, '💻'], [/keyboard|mouse/, '⌨️'],
-            [/iron|press/, '♨️'], [/fridge|refrigerator|freezer/, '🧊'], [/ac\b|air ?con/, '❄️'],
-            [/wash|machine/, '🫧'], [/oven|microwave|stove|heater/, '🔥'], [/camera|cctv|security/, '📷'],
-            [/remote/, '🎛️'], [/solar|panel/, '☀️'], [/motor|pump/, '⚙️'], [/game|console|play/, '🎮'],
-            [/router|wifi|internet|network/, '📶'], [/memory|card|sd|flash|drive|storage/, '💾'],
-            [/cover|case|glass|protector/, '🛡️'], [/mixer|blender|juicer|grinder/, '🥤'], [/kettle/, '🫖']
+            [/^all(?:\s+categories)?$/, 'all-categories'],
+            [/air\s*fryer/, 'air-fryer'],
+            [/chopper|food\s*processor/, 'chopper'],
+            [/dryer/, 'dryer'],
+            [/gee?zer|geyser|water\s*heater/, 'geezer'],
+            [/air\s*condition|aircon|^ac\b/, 'ac'],
+            [/\bfan\b|cooler/, 'fan'],
+            [/\bheater\b/, 'heater'],
+            [/\biron\b|\bpress\b/, 'iron'],
+            [/juicer/, 'juicer'],
+            [/kettle/, 'kettle'],
+            [/led\s*tv|television|\btv\b|\blcd\b/, 'led-tv'],
+            [/\bled\b|bulb|lamp|light/, 'led'],
+            [/mandhani/, 'mandhani'],
+            [/microwave|oven/, 'microwave-oven'],
+            [/refrigerator|fridge|freezer/, 'refrigerator'],
+            [/sandwich/, 'sandwich-maker'],
+            [/stove|cooktop|hot\s*plate/, 'stove'],
+            [/washing\s*machine|\bwasher\b/, 'washing-machine'],
+            [/water\s*dispenser|dispenser/, 'water-dispenser']
         ];
-        for (const [re, emoji] of rules) if (re.test(n)) return emoji;
-        return '🏷️';
+        for (const [pattern, id] of rules) {
+            if (pattern.test(n)) return id;
+        }
+        return 'all-categories';
+    }
+
+    function categoryIconMarkup(name, className) {
+        const iconId = categoryIconId(name);
+        const cls = String(className || 'category-menu-icon').replace(/[^a-z0-9 _-]/gi, '');
+        return `<svg class="${cls}" viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false"><use href="#icon-${iconId}" xlink:href="#icon-${iconId}"></use></svg>`;
     }
 
     function openCategoryMenu() {
@@ -5814,10 +6057,10 @@ async function saveProductsToDB(productsArray) {
         // FIX: was onclick="selectCategory('${cat}')" — a category name containing an
         // apostrophe (e.g. "Men's Items") broke the inline JS and the filter silently
         // failed. Use data attributes + addEventListener instead (injection-safe too).
-        let html = `<div class="category-item-btn ${activeCategoryFilter === null ? 'active' : ''}" data-cat="">📦 All Categories</div>`;
+        let html = `<div class="category-item-btn ${activeCategoryFilter === null ? 'active' : ''}" data-cat="">${categoryIconMarkup('All Categories', 'category-menu-icon')}<span>${escapeHTML('All Categories')}</span></div>`;
         cleanedCats.forEach(cat => {
             const isActive = (activeCategoryFilter && activeCategoryFilter.toLowerCase() === cat.toLowerCase()) ? 'active' : '';
-            html += `<div class="category-item-btn ${isActive}" data-cat="${escapeHTML(cat)}"><span style="font-size:1.25em;margin-right:6px;">${categoryEmoji(cat)}</span>${escapeHTML(cat)}</div>`;
+            html += `<div class="category-item-btn ${isActive}" data-cat="${escapeHTML(cat)}">${categoryIconMarkup(cat, 'category-menu-icon')}<span>${escapeHTML(cat)}</span></div>`;
         });
         
         categoryGrid.innerHTML = html;
@@ -5873,10 +6116,10 @@ async function saveProductsToDB(productsArray) {
         });
         const selected = (activeCategoryFilter || '').toLowerCase();
         categoryChips.innerHTML =
-          `<button type="button" class="category-chip ${selected === '' ? 'active' : ''}" data-cat="" aria-pressed="${selected === ''}">📦 All <span class="chip-count">${list.length}</span></button>` +
+          `<button type="button" class="category-chip ${selected === '' ? 'active' : ''}" data-cat="" aria-pressed="${selected === ''}">${categoryIconMarkup('All Categories', 'category-chip-icon')} All <span class="chip-count">${list.length}</span></button>` +
           categories.map(category => {
             const active = selected === category.toLowerCase();
-            return `<button type="button" class="category-chip ${active ? 'active' : ''}" data-cat="${escapeHTML(category)}" aria-pressed="${active}">${categoryEmoji(category)} ${escapeHTML(category)} <span class="chip-count">${counts.get(category.toLowerCase()) || 0}</span></button>`;
+            return `<button type="button" class="category-chip ${active ? 'active' : ''}" data-cat="${escapeHTML(category)}" aria-pressed="${active}">${categoryIconMarkup(category, 'category-chip-icon')} ${escapeHTML(category)} <span class="chip-count">${counts.get(category.toLowerCase()) || 0}</span></button>`;
           }).join('');
       }
       const units = list.reduce((sum, item) => sum + Math.max(0, Number(item.qty) || 0), 0);
@@ -5921,7 +6164,7 @@ async function saveProductsToDB(productsArray) {
           filtered = filtered.filter(p => (p.category || '').trim().toLowerCase() === targetLower);
           
           const displayNice = activeCategoryFilter.charAt(0).toUpperCase() + activeCategoryFilter.slice(1);
-          activeCategoryDisplay.textContent = `${categoryEmoji(displayNice)} Filtered by: ${displayNice} ✖`;
+          activeCategoryDisplay.innerHTML = `${categoryIconMarkup(displayNice, 'active-category-icon')}<span>Filtered by: ${escapeHTML(displayNice)} ✖</span>`;
           activeCategoryDisplay.classList.add('show');
       } else {
           activeCategoryDisplay.classList.remove('show');
@@ -6322,7 +6565,7 @@ async function saveProductsToDB(productsArray) {
     let productsToShareQueue = [];
 
     // Direct image URL (not GitHub's HTML /blob viewer page). Pin to the supplied commit.
-    const PDF_SHOP_LOGO = 'https://raw.githubusercontent.com/ashardiyan/test/efd9e9135d6395b4c43b3588307488dfd7107fba/icons/ARE.png';
+    const PDF_SHOP_LOGO = './icons/are-512.png';
     const PDF_SHOP_NAME = 'Al Rehman Electronics';
     const PDF_SHOP_ADDRESS = 'Sadar Market, Main Multan Road, Lodhran';
     const PDF_SHOP_PHONE = '0300-3685270';
